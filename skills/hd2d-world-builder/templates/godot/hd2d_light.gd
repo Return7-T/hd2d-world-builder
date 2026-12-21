@@ -5,7 +5,10 @@ const LOOKS = {
     "neutral": ["d4e0ee", .65, "fff3de", .82, "bed1df", "ffd7a2", .7, .42],
     "snow": ["93aada", .435, "becffb", .345, "849cc7", "ffc580", 1.46, .86],
     "forest": ["a5c8bd", .49, "ffe3a2", .79, "92afa1", "ffb66d", .96, .71],
-    "coast": ["bde2ff", .72, "fff1ce", 1.08, "a6dcec", "ffe0ad", .26, .38]
+    "coast": ["bde2ff", .72, "fff1ce", 1.08, "a6dcec", "ffe0ad", .26, .38],
+    "overcast": ["c3ced1", .67, "dbe2df", .29, "9eaeb2", "ffc189", .94, .68],
+    "lantern": ["8684af", .32, "a2acd9", .19, "534f74", "ffb361", 1.66, .72],
+    "cavern": ["96afa9", .29, "a8bab9", 0., "344546", "ffb875", 1.78, .58]
 }
 var camera: Camera3D
 var sun: DirectionalLight3D

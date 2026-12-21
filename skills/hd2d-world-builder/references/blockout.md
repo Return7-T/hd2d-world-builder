@@ -11,7 +11,7 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 两条命令默认读取 world.json 同目录的 routes.json，也可在命令末尾再传入路线文件路径。若没有测试路径，只检查站位，并报告未验证路线。输出目录必须为空或不存在，避免覆盖已通过的版本。新地图请写一份自己的 world.json，生成器不直接读取自然语言或图片。
 
 - 双击 index.html 离线打开。用 WASD 或方向键，Shift 跑步，空格切换鸟瞰，滚轮缩放，拖动旋转，R 回起点。移动端用摇杆。选地点只是查看机位，点「沿路走」依次试走可通行路线，键盘可接管。
-- Godot 4.8 导入 project.godot 后运行。WASD 或方向键移动，Shift 跑步，B 鸟瞰，N 换站位，R 复位，H 隐藏界面。按 1 至 4 换光照，F 单独切换景深。见[灯光与焦点](lighting.md)。
+- Godot 4.8 导入 project.godot 后运行。WASD 或方向键移动，Shift 跑步，B 鸟瞰，N 换站位，R 复位，H 隐藏界面。按 1 至 7 换光照，F 单独切换景深。见[灯光与焦点](lighting.md)。
 - blockout.glb 可导入 Blender 或引擎。它只提供几何和材质，运行时的移动、碰撞、相机、灯光在预览脚本里。白模中的房子和树用来判断比例。精模阶段另存，保留本目录的 world.json 和 routes.json 作基线。
 
 ## 数据约定 v1
@@ -20,7 +20,7 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 | 字段 | 约定 |
 | --- | --- |
-| version、name | 新地图填 1 和地图名。无版本号的旧雪镇数据仍可读，老的美术扩展只保留原数据，不重建装饰。 |
+| version、name | 新地图填 1 和地图名。仍可读取符合旧格式的无版本号数据，老的美术扩展只保留原数据，不重建装饰。 |
 | player | 可选。height、radius、step 默认 1.8、0.32、0.35 米。step 是连续采样时允许的高度差，必须小于身高。 |
 | floors | 至少一块。name、x、z、X、Z、y 必填，x < X 且 z < Z。type 可选 land、deck、bridge、ramp、stairs。斜坡与台阶用 axis 指定 x 或 z，并填 end 表示最大坐标一侧的高度。平地省略两项。thickness 可选，桥板默认 0.22 米，独立地块可自动加厚。 |
 | solids | 阻挡体用 x、z、X、Z、y、top，top 是绝对顶高。kind 可选 box、house、tower、tree。底边与上层地面齐平的桥墩可以承托桥面。 |

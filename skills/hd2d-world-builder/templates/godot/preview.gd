@@ -129,8 +129,8 @@ func warp(i: int):
 
 func _unhandled_key_input(event):
     if not event.pressed or event.echo: return
-    if event.keycode>=KEY_1 and event.keycode<=KEY_4:
-        preset = ["neutral","snow","forest","coast"][event.keycode-KEY_1]
+    if event.keycode>=KEY_1 and event.keycode<=KEY_7:
+        preset = ["neutral","snow","forest","coast","overcast","lantern","cavern"][event.keycode-KEY_1]
         rig.set_look(preset)
     match event.keycode:
         KEY_F: rig.depth_enabled = not rig.depth_enabled
@@ -169,4 +169,4 @@ func refresh(delta: float):
             if bounds.end.y>point.y+.1 and bounds.intersects_segment(ray,cam.position)!=null:
                 m.transparency = .86
                 hidden_parts.append(m)
-    label.text = "%s    ·    %s    ·    %.1f m    ·    DOF %s\nWASD / ↑ ↓ ← →    Shift · Run    N · Next    R · Home    B · Overview    F · Focus    H · HUD\n1 Neutral    2 Snow    3 Forest    4 Coast" % [world.name,preset,point.y,"on" if rig.lens.dof_blur_far_enabled else "off"]
+    label.text = "%s    ·    %s    ·    %.1f m    ·    DOF %s\nWASD / ↑ ↓ ← →    Shift · Run    N · Next    R · Home    B · Overview    F · Focus    H · HUD\n1 Neutral    2 Snow    3 Forest    4 Coast    5 Overcast    6 Lantern    7 Cavern" % [world.name,preset,point.y,"on" if rig.lens.dof_blur_far_enabled else "off"]

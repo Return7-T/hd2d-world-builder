@@ -11,7 +11,7 @@ function verifyLayout(before,after) {
   if(fs.existsSync(a))assert.deepEqual(read(a),read(b),'The accepted routes changed')
   return load(after).report
 }
-function parseModel(file) {
+export function parseModel(file) {
   const bytes=fs.readFileSync(file)
   assert(bytes.length>=28 && bytes.readUInt32LE(0)===0x46546c67,'Expected GLB')
   assert.equal(bytes.readUInt32LE(4),2,'Expected GLB 2.0')

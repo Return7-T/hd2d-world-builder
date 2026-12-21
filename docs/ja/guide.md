@@ -25,7 +25,7 @@ node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 ```
 
-オフラインで `index.html` を開き、WASD で移動します。スペースキーで全景に切り替えます。GLB には形状とマテリアルが入っています。Godot 4.8 の Forward+ で `project.godot` を開いて実行すると、1〜4 キーで昼の自然光、雪の夕暮れ、木陰、海辺を選べます。F でぼかし、B で全景表示を切り替えます。[照明スクリプト](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd)を組み込む場合は、既存の構図を保ったまま `attach` を一度呼び出します。カメラを移動した後で、全員の足元の座標を `focus` に渡します。
+オフラインで `index.html` を開き、WASD で移動します。スペースキーで全景に切り替えます。GLB には形状とマテリアルが入っています。Godot 4.8 の Forward+ で `project.godot` を開いて実行すると、1〜7 キーで昼の自然光、雪の夕暮れ、木陰、海辺、曇天、灯りの夜、洞窟を選べます。洞窟では直射光が消えるので、道がわかるように局所光を置きます。F でぼかし、B で全景表示を切り替えます。[照明スクリプト](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd)を組み込む場合は、既存の構図を保ったまま `attach` を一度呼び出します。カメラを移動した後で、全員の足元の座標を `focus` に渡します。
 
 ## 形を作り込み、質感を加える
 
@@ -41,6 +41,8 @@ node scripts/check-stage.mjs accepted/world.json current/world.json current/town
 ```
 
 1 行目はテクスチャを貼る前の詳細モデル用です。2 行目はテクスチャを貼った GLB の UV と埋め込みのベースカラー画像も調べます。どちらも歩行データを比較します。最後にゲーム内で同じ道を歩きます。
+
+静的な GLB なら `node scripts/audit-art.mjs current.glb accepted/blockout.glb` で、形状が変わっていないノード、重複、UV のつぶれを確認できます。共用の梁や変更していない地形も含まれるため、修正するかどうかは実際のゲーム画面で判断します。
 
 ## パーティーをシーンに入れる
 

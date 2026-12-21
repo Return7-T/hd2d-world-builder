@@ -14,6 +14,7 @@ const run = (tool,args,expectedError) => {
   assert.ifError(r.error)
   assert.equal(r.status,expectedError ? 1 : 0,r.stderr||r.stdout)
   if(expectedError) assert.match(r.stderr,expectedError)
+  return r.stdout
 }
 const save=(name,data)=>fs.writeFileSync(name,JSON.stringify(data))
 const read=name=>JSON.parse(fs.readFileSync(name,'utf8'))
@@ -34,6 +35,42 @@ try {
     assert.doesNotMatch(html,/<script[^>]*\bsrc\s*=|\/\*(?:THREE|MAP|APP)\*\//i)
     assert.ok(html.includes('Permission is hereby granted'))
     run('scripts/check-modeling.mjs',model)
+    const original=fs.readFileSync(model[2])
+    const size=original.readUInt32LE(12)
+    const scene=JSON.parse(original.toString('utf8',20,20+size))
+    // Reuse one object under a new name and transform. Keep a separate node outside the active scene.
+    scene.nodes.push({...scene.nodes[0],name:'Copied part',translation:[0,2,0]})
+    scene.scenes[0].nodes.push(scene.nodes.length-1)
+    scene.nodes.push({...scene.nodes[0],name:'Not in scene'})
+    const p=scene.meshes[0].primitives[0]
+    scene.materials[p.material].pbrMetallicRoughness.baseColorTexture={index:0}
+    const sample=path.join(out,'review.glb')
+    const saveScene=()=>{
+      const json=Buffer.from(JSON.stringify(scene))
+      const data=Buffer.concat([original.subarray(0,20),json,Buffer.alloc((4-json.length%4)%4,32),original.subarray(20+size)])
+      data.writeUInt32LE(data.length,8)
+      data.writeUInt32LE(data.length-20-(original.length-20-size),12)
+      fs.writeFileSync(sample,data)
+    }
+    saveScene()
+    const report=JSON.parse(run('scripts/audit-art.mjs',[sample,model[2]]))
+    assert.equal(report.nodes,scene.nodes.length-1)
+    assert.equal(report.matchingBaseline.flatMap(group=>group.current).length,report.nodes)
+    assert.ok(report.repeatedGeometry.some(group=>group.some(n=>n.endsWith('Copied part'))))
+    assert.ok(report.uvReview.some(x=>x.notes.some(n=>n.issue==='missing TEXCOORD_0')))
+    const position=scene.accessors[p.attributes.POSITION]
+    const uvId=scene.accessors.push({...position,type:'VEC2'})-1
+    p.attributes.TEXCOORD_0=uvId
+    saveScene()
+    const changed=fs.readFileSync(sample)
+    const view=scene.bufferViews[position.bufferView]
+    const start=28+changed.readUInt32LE(12)+(view.byteOffset??0)
+    changed.fill(0,start,start+view.byteLength)
+    fs.writeFileSync(sample,changed)
+    const second=JSON.parse(run('scripts/audit-art.mjs',[sample,model[2]]))
+    assert.ok(second.uvReview.some(x=>x.notes.some(n=>n.zeroAreaUVTriangles>0)))
+    assert.ok(!second.matchingBaseline.flatMap(group=>group.current).some(n=>n.endsWith('Copied part')))
+    run('scripts/audit-art.mjs',[result],/Expected GLB/)
     run('scripts/check-modeling.mjs',[...model,rules],example==='grove'?/Expected .*Floor_/:null)
     run('scripts/check-stage.mjs',model,/texture|base color/i)
     const accepted=read(result), paths=read(routes)

@@ -25,7 +25,7 @@ node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 ```
 
-Open `index.html` offline to walk with WASD. Space toggles the overview. The GLB contains geometry and materials. Import `project.godot` in Godot 4.8 Forward+ for the playable preview. Press 1–4 for neutral daylight, snowy dusk, woodland or coast. F toggles depth of field. B switches to a sharp overview. When integrating [the light script](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd), call `attach` once, then pass the whole party’s foot positions to `focus` after the camera moves. Keep the original camera framing.
+Open `index.html` offline to walk with WASD. Space toggles the overview. The GLB contains geometry and materials. Import `project.godot` in Godot 4.8 Forward+ for the playable preview. Press 1–7 for neutral daylight, snowy dusk, woodland, coast, overcast, lantern night or cavern. Cavern sets direct sunlight to zero. Place local lights where the player needs to read the route. F toggles depth of field. B switches to a sharp overview. When integrating [the light script](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd), call `attach` once, then pass the whole party’s foot positions to `focus` after the camera moves. Keep the original camera framing.
 
 ## Model, then texture
 
@@ -41,6 +41,8 @@ node scripts/check-stage.mjs accepted/world.json current/world.json current/town
 ```
 
 The first command checks an untextured detailed model. The second checks a textured GLB, including UVs and embedded base color images. Both compare the walk data. Walk the route in the engine as well.
+
+For static GLBs, run `node scripts/audit-art.mjs current.glb accepted/blockout.glb`. Check the listed nodes for unchanged geometry, duplicate parts and collapsed texture coordinates. Shared beams and unmodified terrain are expected in many projects. Compare the actual camera view before deciding what to rebuild.
 
 ## Bring the party into the scene
 

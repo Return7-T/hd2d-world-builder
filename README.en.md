@@ -32,17 +32,19 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 Open the generated `index.html`. Walk with WASD and press Space for an overview. Cross the upper bridge and walk underneath it in the harbor, or try the single house on level ground in the grove. For your own map, ask the assistant to turn your chosen plan into [world.json](skills/hd2d-world-builder/examples/terraces/world.json) and [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json). Each build also includes a GLB and a Godot project.
 
-### Four lighting setups from one camera
+### Seven lighting setups from one camera
 
-Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–4 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
+Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–7 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
 
 | 1 · Neutral daylight (default) | 2 · Snow at dusk |
 | --- | --- |
 | ![1 · Neutral daylight (default)](docs/images/light/neutral.jpg) | ![2 · Snow at dusk](docs/images/light/snow.jpg) |
 | **3 · Woodland** | **4 · Sunny coast** |
 | ![3 · Woodland](docs/images/light/forest.jpg) | ![4 · Sunny coast](docs/images/light/coast.jpg) |
-
-[Neutral daylight with depth of field off](docs/images/light/sharp.jpg)
+| **5 · Overcast** | **6 · Lantern night** |
+| ![5 · Overcast](docs/images/light/overcast.jpg) | ![6 · Lantern night](docs/images/light/lantern.jpg) |
+| **7 · Cavern** | **Neutral · depth of field off** |
+| ![7 · Cavern](docs/images/light/cavern.jpg) | ![Neutral · depth of field off](docs/images/light/sharp.jpg) |
 
 ## Building Whitehearth
 
@@ -60,6 +62,12 @@ Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–
 - **Blockout.** Turn the angled concept into a plan for each level. Mark stairs and underpasses, add a character at game scale, then walk over and under the same bridge. Watch for sudden jumps between levels.
 - **Modeling and materials.** Save the approved walk data. Compare the clay model, textured scene and party from the same camera. Try pixel sprites for small props and 3D geometry for bridges and buildings you can walk around.
 - **In game.** Switch to the gameplay camera. Walk along walls, go through doors, lead the party upstairs, then retrace your steps.
+
+## From blockout to pixel art
+
+> Keep the approved layout. Build an editable street with shared beams and tiles. Turn off textures and check whether the entrances, rooflines and side walls still distinguish adjacent buildings. Scale wall textures in metres and paint each shop window as a complete panel. Compare clay, base color and lighting from the same gameplay camera. List any remaining placeholders.
+
+Ask your assistant to adapt these Chinese templates in English. [Site design and concepts](skills/hd2d-world-builder/references/concepts.md) · [Detailed modeling](skills/hd2d-world-builder/references/modeling.md) · [Pixel art and atlases](skills/hd2d-world-builder/references/pixel-art.md) · [Visual review and GLB inspection](skills/hd2d-world-builder/references/review.md)
 
 ## Field guides
 
