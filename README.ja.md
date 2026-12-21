@@ -20,6 +20,30 @@
 
 気に入ったコンセプトアートがあれば、画像に添えて、残したい建物や歩きたい道を伝えてください。手元に仮組みやモデルがある場合は、その続きから始められます。
 
+## まずは 2 つのサンプルを歩いてみる
+
+Node.js 18 以降を使い、`hd2d-world-builder` フォルダー内で実行します。Three.js は同梱されているので、オフラインで動作します。出力先には新しいフォルダーか空のフォルダーを指定してください。
+
+```sh
+node scripts/check-world.mjs examples/terraces/world.json
+node scripts/blockout.mjs examples/terraces/world.json ../demo-port
+node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+```
+
+出力先の `index.html` を開きます。WASD で移動し、スペースキーで全景に切り替えます。港町では橋の上と橋の下を歩けます。森の宿場は平地に家が 1 軒だけの小さな例です。自分のマップを作るときは、選んだ案をもとに [world.json](skills/hd2d-world-builder/examples/terraces/world.json) と [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json) を作るようアシスタントに頼みます。GLB と Godot プロジェクトも同時に出力されます。
+
+### 同じ視点で 4 種類の光を比べる
+
+生成された `project.godot` を Godot 4.8 の Forward+ で開いて実行します。1〜4 キーで照明を選び、F キーで被写界深度の効果を個別に切り替えます。全景表示ではぼかしが自動的に切れます。以下は港町の仮組みを同じ位置から撮影したものです。
+
+| 1 · 昼の自然光（初期設定） | 2 · 雪の夕暮れ |
+| --- | --- |
+| ![1 · 昼の自然光（初期設定）](docs/images/light/neutral.jpg) | ![2 · 雪の夕暮れ](docs/images/light/snow.jpg) |
+| **3 · 木陰** | **4 · 晴れた海辺** |
+| ![3 · 木陰](docs/images/light/forest.jpg) | ![4 · 晴れた海辺](docs/images/light/coast.jpg) |
+
+[昼の自然光でぼかしを切った例](docs/images/light/sharp.jpg)
+
 ## 「白炉鎮」ができるまで
 
 **まずは道をたどってみる。** 左は採用した C 案の配置図、右はブラウザで歩ける 3D の仮組みです。左下のオレンジ色のキャラクターから、町の中央の木橋（木廊桥）までの道をたどってみてください。図の「钟楼教堂」は丘の上の教会、「山口」は峠を表します。
@@ -48,13 +72,13 @@
 
 アシスタントが依頼に応じてシーンを作成し、検査を実行します。Node.js のスクリプトは、テクスチャの有無に応じた 2 種類があり、配置データと GLB を検査します。Blender 用のスクリプトでは、指定した経路に床があるか、頭上に十分な空間があるかを調べられます。コマンドとデータ形式は各ガイドにまとめました。Godot 用に、隠れたキャラクターの輪郭を表示するシェーダーも同梱しています。
 
-> **別のマップで使うときは**、[テクスチャを貼る前の検査スクリプト](skills/hd2d-world-builder/scripts/check-modeling.mjs)の末尾を確認してください。「白炉鎮」の家や屋台の数、2 つの橋と教会のノード名を前提にしています。自分のシーンに合わせて数値と名前の条件を変更します。
+モデル検査はマップごとに使えます。建物の数や目印の名前の接頭辞を指定する場合は、[rules.json](skills/hd2d-world-builder/examples/terraces/rules.json) を追加で渡します。
 
 ## 対応範囲
 
 主な対象は屋外マップです。仮組みはブラウザと Godot で、完成シーンはデスクトップ版 Godot で動作を確認しました。Unity と Unreal Engine での全工程の検証はこれからです。画像生成には好きなツールを使えます。手持ちの素材も読み込めます。モデリングや試遊には、それぞれのソフトを用意してください。
 
-配布物は制作手順、参考資料、検査スクリプト、テンプレートです。掲載画像は制作例で、ゲーム本体、マップのモデル、キャラクター素材は含まれません。
+制作手順、プロンプト、2 種類のサンプルデータ、生成・検査スクリプト、テンプレートを同梱しています。[Three.js のライセンス](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt)も含まれます。「白炉鎮」のゲーム本体、完成モデル、キャラクター素材は含まれません。
 
 Issue にはエンジンのバージョン、通りたいルート、スクリーンショット、再現手順を添えてください。送信前に API キーや個人設定が写っていないか確認してください。
 

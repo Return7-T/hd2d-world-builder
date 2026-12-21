@@ -20,6 +20,30 @@
 
 如果已经有喜欢的概念图，也可以从它开始。把不能改的地标和想走的路线一起告诉助手。已有模型或白模时，从当前阶段继续就好。
 
+## 先跑一张小地图
+
+从 `hd2d-world-builder` 文件夹里运行，需 Node.js 18+。自带离线 Three.js 组件。输出目录要空着，已经试走过的版本可以保留。
+
+```sh
+node scripts/check-world.mjs examples/terraces/world.json
+node scripts/blockout.mjs examples/terraces/world.json ../demo-port
+node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+```
+
+双击生成目录里的 `index.html`，用 WASD 走路，空格切换鸟瞰。风铃港可以走上高桥再从桥底穿过去。林中驿站只有一层、一栋房子。换地图时让助手把选好的方案写进 [world.json](skills/hd2d-world-builder/examples/terraces/world.json) 和 [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json)，再生成自己的版本。输出也包括可导入的 GLB 和 Godot 工程。
+
+### 同一机位试四种光
+
+在 Godot 4.8 Forward+ 导入生成的 `project.godot` 并运行。按 1 至 4 换光照，按 F 单独开关景深。切到鸟瞰时景深自动关闭。下面是同一张风铃港白模的实机截图，方便观察灯光对墙面和远景的影响。
+
+| 1 · 中性日光（默认） | 2 · 雪暮 |
+| --- | --- |
+| ![1 · 中性日光（默认）](docs/images/light/neutral.jpg) | ![2 · 雪暮](docs/images/light/snow.jpg) |
+| **3 · 林下** | **4 · 海岸日照** |
+| ![3 · 林下](docs/images/light/forest.jpg) | ![4 · 海岸日照](docs/images/light/coast.jpg) |
+
+[关闭景深的中性光对照](docs/images/light/sharp.jpg)
+
 ## 从规划图到能走的白炉镇
 
 **先找路，再盖房子。** 左边是选定的方案 C 规划图，右边是能在浏览器里走的 3D 白模。试着从左下角的橙色小人出发，找到镇子中间的木廊桥。
@@ -41,6 +65,9 @@
 
 | 想解决的问题 | 说明和示例 |
 | --- | --- |
+| 从一句话到验收，分几次告诉助手 | [分阶段提示词](skills/hd2d-world-builder/references/prompts.md) |
+| 怎么写地图数据，生成可走的网页和 GLB | [白模与地图格式](skills/hd2d-world-builder/references/blockout.md) |
+| 如何换光照、让队尾也保持清晰 | [灯光与景深](skills/hd2d-world-builder/references/lighting.md) |
 | 鸟瞰图怎么落到地面，桥上和桥下怎么走 | [空间与路线](skills/hd2d-world-builder/references/layout.md) |
 | 换完房子会不会堵路，挡墙边缘怎么修 | [模型与净空](skills/hd2d-world-builder/references/clearance.md) |
 | 屋顶、墙和门窗怎样减少重复 | [材质与验证](skills/hd2d-world-builder/references/materials.md) |
@@ -48,13 +75,13 @@
 
 编程助手根据你的要求创建项目和运行检查。两个 Node.js 脚本分别核对无贴图与带贴图的 GLB 和布局数据。另一个脚本在 Blender 中沿给定路线检查地面支撑与头顶空间。用法和数据格式见上面的说明。Godot 还附带一个可选的遮挡轮廓着色器模板。
 
-> **换地图前先看这里。** [无贴图检查脚本](skills/hd2d-world-builder/scripts/check-modeling.mjs) 会按白炉镇的命名和数量检查房屋、摊位、两座桥和教堂。用在自己的地图上时，先按实际地标和模型规模调整脚本末尾的检查条件。
+检查脚本可以直接用于新地图。要限制建筑数量或指定地标名称前缀，额外传入 [rules.json](skills/hd2d-world-builder/examples/terraces/rules.json)。
 
 ## 使用范围
 
 目前主要做室外区域。白模试过浏览器和 Godot，完整场景在 Godot 桌面端跑通过。Unity 和 Unreal 的完整流程还没验证。生成图片时可以接自己的工具，或手动导入已有素材。建模和试玩需要本机有对应软件。
 
-安装包只包含制作流程、参考笔记、检查脚本和模板。上图展示的是项目实例，游戏、地图模型和角色素材不在安装包内。
+包内含制作流程、分阶段提示词、两套示例数据、生成器、检查脚本和模板。离线组件保留 [Three.js 授权](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt)。白炉镇游戏、成品地图和角色素材另行制作。
 
 欢迎带上引擎版本、想走的路线、实际截图和复现步骤来提 Issue，记得去掉密钥和私人配置。
 

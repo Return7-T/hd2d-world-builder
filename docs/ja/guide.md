@@ -17,6 +17,16 @@
 
 地形と歩ける面を同じデータから作り、ゲームと同じ縮尺のキャラクターを置きます。全景とプレイ時のカメラを用意し、実際に起動できる状態で往路、復路、マップの端、遮蔽物を確認します。町を広げるときは、決定済みの目印を動かさず、関係する街区だけを直します。
 
+スキルのフォルダー内で Node.js 18 以降を使います。[サンプル](../../skills/hd2d-world-builder/examples/terraces)をコピーし、出力先には新しいフォルダーを選びます。座標はメートル単位で、高さを最後にした `[x,z,y]` の順です。最初の地点が出発点です。通れないはずの区間では、経路の終点を `[x,z,y,false]` とします。
+
+```sh
+node scripts/check-world.mjs examples/terraces/world.json
+node scripts/blockout.mjs examples/terraces/world.json ../demo-port
+node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+```
+
+オフラインで `index.html` を開き、WASD で移動します。スペースキーで全景に切り替えます。GLB には形状とマテリアルが入っています。Godot 4.8 の Forward+ で `project.godot` を開いて実行すると、1〜4 キーで昼の自然光、雪の夕暮れ、木陰、海辺を選べます。F でぼかし、B で全景表示を切り替えます。[照明スクリプト](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd)を組み込む場合は、既存の構図を保ったまま `attach` を一度呼び出します。カメラを移動した後で、全員の足元の座標を `focus` に渡します。
+
 ## 形を作り込み、質感を加える
 
 1. 確認済みの仮組みと歩行データを保存します。新たに作る部品、組み合わせる部品、再利用する部品を整理します。まずは単色の材質で形を作り込み、キャラクター、地面、建物、街灯などを配置します。完成シーンまで頼まれている場合は、そのまま材質、照明、実機確認まで進めます。

@@ -20,6 +20,30 @@ You can see the bell tower from the town gate. How do you get there if the road 
 
 Have concept art already? Attach it and tell the assistant which landmarks to keep and where you want to walk. You can also pick up from an existing blockout or model.
 
+## Walk through two sample maps
+
+Run these commands inside `hd2d-world-builder` with Node.js 18+. Three.js is bundled for offline use. Choose a new or empty directory for each build.
+
+```sh
+node scripts/check-world.mjs examples/terraces/world.json
+node scripts/blockout.mjs examples/terraces/world.json ../demo-port
+node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+```
+
+Open the generated `index.html`. Walk with WASD and press Space for an overview. Cross the upper bridge and walk underneath it in the harbor, or try the single house on level ground in the grove. For your own map, ask the assistant to turn your chosen plan into [world.json](skills/hd2d-world-builder/examples/terraces/world.json) and [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json). Each build also includes a GLB and a Godot project.
+
+### Four lighting setups from one camera
+
+Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–4 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
+
+| 1 · Neutral daylight (default) | 2 · Snow at dusk |
+| --- | --- |
+| ![1 · Neutral daylight (default)](docs/images/light/neutral.jpg) | ![2 · Snow at dusk](docs/images/light/snow.jpg) |
+| **3 · Woodland** | **4 · Sunny coast** |
+| ![3 · Woodland](docs/images/light/forest.jpg) | ![4 · Sunny coast](docs/images/light/coast.jpg) |
+
+[Neutral daylight with depth of field off](docs/images/light/sharp.jpg)
+
 ## Building Whitehearth
 
 **Trace the route first.** The chosen plan, option C, is on the left. On the right is the playable 3D blockout. Start at the orange figure in the lower left and follow the streets to the covered wooden bridge (木廊桥) in the middle of town. The plan also marks the hilltop church (钟楼教堂) and the hot spring (温泉).
@@ -48,13 +72,13 @@ Have concept art already? Attach it and tell the assistant which landmarks to ke
 
 Your coding assistant builds the scene and runs the checks you request. Two Node.js scripts compare the layout data and inspect untextured and textured GLBs. A Blender script checks ground support and headroom along supplied routes. The guides cover commands and data formats. An optional Godot shader draws an outline around hidden characters.
 
-> **Using your own map?** The [untextured model check](skills/hd2d-world-builder/scripts/check-modeling.mjs) expects Whitehearth’s house and stall counts and specific names for two bridges and a church. Adjust the thresholds and node name checks at the end of the script to match your scene.
+Model checks work across maps. Add an optional [rules.json](skills/hd2d-world-builder/examples/terraces/rules.json) for project-specific counts or landmark name prefixes.
 
 ## Scope
 
 The workflow focuses on outdoor maps. Blockouts have been tested in a browser and in Godot. The full scene has been tested in desktop Godot. End-to-end testing in Unity and Unreal Engine is still pending. Use your preferred image tool or import existing art. Modeling and playtesting require the relevant software on your machine.
 
-The download contains the workflow, reference notes, scripts and template. The screenshots show a project built with the Skill. The game, map models and character art are separate.
+The package includes the workflow, prompts, two sample layouts, a generator, checks and templates. The bundled offline viewer includes the [Three.js license](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt). The Whitehearth game, finished models and character art are separate.
 
 When opening an issue, include your engine version, the intended route, screenshots and steps to reproduce the problem. Remove any keys and private settings first.
 

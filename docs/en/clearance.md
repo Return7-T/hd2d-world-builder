@@ -21,9 +21,9 @@ blender -b scene.blend --python-exit-code 1 -P scripts/check-clearance.py -- wor
 ```
 
 - Use meters. Map world coordinates to Blender as `(x, −z, y)`. Use the visible view layer and exclude hidden colliders and staging planes.
-- In `world.json`, each rectangle in `floors` has `x, z, X, Z, y, end, axis`. The first four fields define its extent. Set `axis` to an empty string for flat ground. For `x` or `z`, height varies linearly from `y` to `end` along that axis. A slope gets priority when the height change is under 0.36 m. Optional `spots` use `[["name", x, z, height]]`.
+- In `world.json`, each rectangle in `floors` has `x, z, X, Z, y, end, axis`. The first four fields define its extent. Omit `axis` or set it to an empty string for flat ground. For `x` or `z`, height varies linearly from `y` to `end` along that axis. Slope selection uses `player.step` (0.35 m by default in v1). The preview requires a spawn in `spots`, formatted as `[["name", x, z, height]]`.
 - `routes.json` contains an array of polylines. Each point is `[x, z, height]`. To mark a segment that should be blocked, append `false` to its final point. Put that point at the end of the route. The script skips this segment. Test it in the game, along with overall connectivity.
-- Adjust `--height` for actor height, `--radius` for lateral offsets, `--spacing` for maximum sample spacing, and `--step` for step tolerance. One central ray checks support. The center and four offsets check clearance. Thin geometry, side obstacles, and unsampled regions still need continuous collision testing in play.
+- Adjust `--height` for actor height, `--radius` for lateral offsets, `--spacing` for maximum sample spacing, and `--step` for geometry tolerance, independent of `player.step`. One central ray checks support. The center and four offsets check clearance. Thin geometry, side obstacles, and unsampled regions still need continuous collision testing in play.
 - Move the character before placing the follow camera. Record separate heights on the bridge and under it. Capture entry and exit at arches. Keep the supporting surface when hiding obstructions. Label gameplay captures, offline renders, and clay views separately.
 
 ## Check moving parts

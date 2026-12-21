@@ -17,6 +17,16 @@ Check the project conventions and handoff notes first. Resume from the last appr
 
 Derive terrain and walkable surfaces from shared data. Add a character at game scale. Provide both an overview and the gameplay camera. Deliver a scene that launches and test the outbound route, return path, boundaries, and occlusion. When extending the town, keep approved landmarks fixed and limit changes to affected blocks.
 
+Use Node.js 18+ in the Skill directory. Start with a copy of [the sample map](../../skills/hd2d-world-builder/examples/terraces) and use a fresh output folder. In metres, positions use `[x,z,y]` with height last. The first spot is the spawn. A final `[x,z,y,false]` marks a segment that should be blocked.
+
+```sh
+node scripts/check-world.mjs examples/terraces/world.json
+node scripts/blockout.mjs examples/terraces/world.json ../demo-port
+node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+```
+
+Open `index.html` offline to walk with WASD. Space toggles the overview. The GLB contains geometry and materials. Import `project.godot` in Godot 4.8 Forward+ for the playable preview. Press 1–4 for neutral daylight, snowy dusk, woodland or coast. F toggles depth of field. B switches to a sharp overview. When integrating [the light script](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd), call `attach` once, then pass the whole party’s foot positions to `focus` after the camera moves. Keep the original camera framing.
+
 ## Model, then texture
 
 1. Save the approved blockout and walk data. List which pieces to build, combine, or reuse. Start detailed modeling with neutral materials. Include a character, ground, buildings, and local lights. If the user wants the finished scene now, continue through materials, lighting and in-engine review in the same pass.
