@@ -6,6 +6,8 @@ Start from a sentence, an angled sketch, a blockout, or an existing scene. The i
 
 Check the project conventions and handoff notes first. Resume from the last approved stage and deliver the stage the user asks for. Record what is ready, what remains, where the files are, and how to verify them. For paid image generation, check prior runs and existing assets first. Respect the user’s choice of tool and budget. They can also supply artwork or use prompts for manual import.
 
+**v0.3.0** · [Six prompts](prompts.md) · [Concepts](concepts.md) · [Map data](blockout.md) · [Modeling](modeling.md) · [Pixel art](pixel-art.md) · [Lighting](lighting.md) · [Review](review.md)
+
 ## Pick a layout
 
 - If the route is unclear, ask once whether the player should take a direct path or explore side streets. Choose scale, height changes, and the number of crossings to fit the place.

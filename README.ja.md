@@ -6,6 +6,8 @@
 
 [ダウンロード](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip) · [制作の流れ](docs/ja/guide.md) · [不具合報告](https://github.com/Return7-T/hd2d-world-builder/issues)
 
+**[v0.3.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.3.0)** では、オフラインで歩ける仮組みの生成機能、サンプルマップ 2 点、Godot の照明 7 種類を追加しました。[6 段階のプロンプト](docs/ja/prompts.md)で建物やドット絵を仕上げたり、[実機確認の手順](docs/ja/review.md)で既存のシーンを見直したりできます。
+
 ![Godot で動く雪の町「白炉鎮」の全景。左上に鐘楼、中央に屋根付きの木橋、右側に温泉へ続く道が見える](docs/images/whitehearth.jpg)
 
 *Godot 上で見た「白炉鎮」。左下の橋を渡り、西側の石段を上ると丘の上の鐘楼に着きます。*
@@ -15,6 +17,8 @@
 1. ダウンロードした ZIP を展開します。このリポジトリの `skills` から `hd2d-world-builder` フォルダーを直接コピーしても構いません。
 2. アシスタントがプロジェクト内でスキルを探す場所に、このフォルダーを置きます。フォルダーの直下に `SKILL.md`、`references`、`scripts`、`templates` があることを確認してください。自動で認識されない場合は、プロジェクト内の `skills/hd2d-world-builder/SKILL.md` を読むように頼みます。
 3. 配布版の手順書は中国語です。作りたい場所と、回答は日本語でほしいことを伝えます。
+
+更新時は自分で変更したファイルを退避し、スキルのフォルダーごと入れ替えてください。既存のマップはそのまま残ります。新しい照明を試すときは、保存済みのマップデータから別のフォルダーにプレビューを生成します。
 
 > hd2d-world-builder で雪山の町を作ってください。回答は日本語でお願いします。入口から鐘楼が見えて、そこへ行くには少し遠回りするようにしたいです。同じ橋の上も下も歩けるようにしてください。まず、道のつながり方が違う案を 3 つ見せてください。私が選んだら、ブラウザで歩き回れる仮組みモデルを作ってください。
 
@@ -67,18 +71,23 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 > 確定した配置を保ち、通り一帯を編集可能なモデルに仕上げてください。梁と瓦は共用して構いません。テクスチャを切っても、隣の家と入口や屋根、側面を見分けられるか確かめます。壁は実寸に合わせ、店の窓には業種に合う一枚絵を貼ります。ゲーム内の同じ視点で、形状、基本色、照明を順に比較し、仮置きのままの部分を報告してください。
 
-以下の中国語のテンプレートを日本語に合わせて使うよう、アシスタントに頼めます。[地形と構想図](skills/hd2d-world-builder/references/concepts.md) · [詳細モデル](skills/hd2d-world-builder/references/modeling.md) · [ドット絵と素材集](skills/hd2d-world-builder/references/pixel-art.md) · [実機確認と GLB 検査](skills/hd2d-world-builder/references/review.md)
+[地形と構想図](docs/ja/concepts.md) · [詳細モデル](docs/ja/modeling.md) · [ドット絵と素材集](docs/ja/pixel-art.md) · [実機確認と GLB 検査](docs/ja/review.md)
 
 ## 制作ガイド
 
 | 知りたいこと | ガイド |
 | --- | --- |
+| 各工程で何を頼めばいい？ | [6 段階のプロンプト](docs/ja/prompts.md) |
+| マップデータから歩けるシーンを作るには？ | [仮組みとマップ形式](docs/ja/blockout.md) |
+| 照明を変えても最後尾までピントを合わせるには？ | [照明と被写界深度](docs/ja/lighting.md) |
 | 斜めの絵から道を起こし、橋の上下を歩けるようにするには？ | [配置とルート](docs/ja/layout.md) |
 | 建物が道をふさいでいないか調べるには？ 石垣の角を自然に見せるには？ | [モデルと通行スペース](docs/ja/clearance.md) |
 | 隣り合う家の屋根や窓、扉に変化をつけるには？ | [マテリアル](docs/ja/materials.md) |
 | 被写界深度、ドット絵の木、隠れた仲間の輪郭、足音はどう扱う？ | [カメラと季節、パーティー](docs/ja/exploration.md) |
 
 アシスタントが依頼に応じてシーンを作成し、検査を実行します。Node.js のスクリプトは、テクスチャの有無に応じた 2 種類があり、配置データと GLB を検査します。Blender 用のスクリプトでは、指定した経路に床があるか、頭上に十分な空間があるかを調べられます。コマンドとデータ形式は各ガイドにまとめました。Godot 用に、隠れたキャラクターの輪郭を表示するシェーダーも同梱しています。
+
+静的なモデルを比較するには `node scripts/audit-art.mjs current.glb accepted/blockout.glb` を実行します。同じ形状や UV の問題を探せます。梁などを意図的に共用する場合もあるので、修正が必要かどうかは実際の画面で判断してください。
 
 モデル検査はマップごとに使えます。建物の数や目印の名前の接頭辞を指定する場合は、[rules.json](skills/hd2d-world-builder/examples/terraces/rules.json) を追加で渡します。
 

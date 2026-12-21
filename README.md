@@ -6,6 +6,8 @@
 
 [下载 Skill 安装包](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip)　[阅读主流程](skills/hd2d-world-builder/SKILL.md)　[反馈问题](https://github.com/Return7-T/hd2d-world-builder/issues)
 
+**[v0.3.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.3.0)**　新增可离线试走的白模生成器、两张示例地图和七套 Godot 灯光。用[六阶段提示词](skills/hd2d-world-builder/references/prompts.md)继续做精模和像素贴图，或从[画面返修](skills/hd2d-world-builder/references/review.md)开始排查已有场景。
+
 ![白炉镇的 Godot 实机鸟瞰图，左上是钟楼，木廊桥横跨镇中央，右边的山路通往温泉](docs/images/whitehearth.jpg)
 
 *白炉镇 · Godot 实机鸟瞰。从左下角的廊桥进镇，沿西侧石阶上山就能到钟楼。*
@@ -15,6 +17,8 @@
 1. 下载并解压安装包。也可以从仓库的 `skills` 目录直接复制 `hd2d-world-builder` 文件夹。
 2. 将这个文件夹放到 AI 助手读取项目 Skill 的目录。检查文件夹打开后就能看到 `SKILL.md`，以及 `references`、`scripts` 和 `templates`。如果工具不支持发现 Skill，也可以直接请它阅读项目里的 `skills/hd2d-world-builder/SKILL.md`。
 3. 打开自己的项目，用中文描述想做的地方。下面这段可以直接试。
+
+从旧版升级时，请先备份自己改过的文件，再用新版完整替换 Skill 文件夹。已经生成的地图不会自动变更。要试新增灯光，请将保留的地图数据输出到新目录。
 
 > 用 hd2d-world-builder 帮我做一个雪山小镇。进镇能看到钟楼，去钟楼要绕点路。我想从同一座桥的上面和下面分别走一次。先给我三种路线差别大的方案，我选完再搭能在浏览器里试走的白模。
 
@@ -82,6 +86,8 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 | 景深、像素树、遮挡轮廓和脚步声 | [实机镜头、季节与队伍](skills/hd2d-world-builder/references/exploration.md) |
 
 编程助手根据你的要求创建项目和运行检查。两个 Node.js 脚本分别核对无贴图与带贴图的 GLB 和布局数据。另一个脚本在 Blender 中沿给定路线检查地面支撑与头顶空间。用法和数据格式见上面的说明。Godot 还附带一个可选的遮挡轮廓着色器模板。
+
+可用 `node scripts/audit-art.mjs current.glb accepted/blockout.glb` 比较两个静态模型，定位相同几何和 UV 疑点。共用梁柱很常见，是否返工还要看游戏画面。
 
 检查脚本可以直接用于新地图。要限制建筑数量或指定地标名称前缀，额外传入 [rules.json](skills/hd2d-world-builder/examples/terraces/rules.json)。
 

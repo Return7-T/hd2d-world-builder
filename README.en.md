@@ -6,6 +6,8 @@ You can see the bell tower from the town gate. How do you get there if the road 
 
 [Download Skill](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip) · [Workflow](docs/en/guide.md) · [Issues](https://github.com/Return7-T/hd2d-world-builder/issues)
 
+**[v0.3.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.3.0)** adds an offline blockout generator, two sample maps and seven Godot lighting presets. Use the [six prompts](docs/en/prompts.md) for detailed models and pixel art, or [review a scene](docs/en/review.md) you already have.
+
 ![Whitehearth in Godot, with the bell tower at the upper left, a covered bridge in the middle and the path to the hot spring on the right](docs/images/whitehearth.jpg)
 
 *Whitehearth in Godot. Enter across the bridge at the lower left and take the western stairs up to the bell tower.*
@@ -15,6 +17,8 @@ You can see the bell tower from the town gate. How do you get there if the road 
 1. Unzip the download or copy the `hd2d-world-builder` folder from this repository’s `skills` directory.
 2. Place that folder in the project skills directory your assistant uses. Open it and check that `SKILL.md`, `references`, `scripts`, and `templates` are directly inside. If your assistant doesn’t discover skills automatically, ask it to read `skills/hd2d-world-builder/SKILL.md` in your project.
 3. The installed workflow is in Chinese. You can give instructions in English and ask for the results in English.
+
+Upgrading? Back up local edits, then replace the entire Skill folder. Existing maps stay as they are. To try the new lighting, generate a fresh preview in a new folder from your saved map data.
 
 > Use hd2d-world-builder to design a snowy mountain town. Reply in English. I want players to see the bell tower as they enter but take a winding route to reach it. Let them cross a bridge and walk underneath that same bridge. Show me three layouts with different routes. Wait for my choice, then build a blockout I can explore in a browser.
 
@@ -67,18 +71,23 @@ Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–
 
 > Keep the approved layout. Build an editable street with shared beams and tiles. Turn off textures and check whether the entrances, rooflines and side walls still distinguish adjacent buildings. Scale wall textures in metres and paint each shop window as a complete panel. Compare clay, base color and lighting from the same gameplay camera. List any remaining placeholders.
 
-Ask your assistant to adapt these Chinese templates in English. [Site design and concepts](skills/hd2d-world-builder/references/concepts.md) · [Detailed modeling](skills/hd2d-world-builder/references/modeling.md) · [Pixel art and atlases](skills/hd2d-world-builder/references/pixel-art.md) · [Visual review and GLB inspection](skills/hd2d-world-builder/references/review.md)
+[Site design and concepts](docs/en/concepts.md) · [Detailed modeling](docs/en/modeling.md) · [Pixel art and atlases](docs/en/pixel-art.md) · [Visual review and GLB inspection](docs/en/review.md)
 
 ## Field guides
 
 | Question | Guide |
 | --- | --- |
+| What should I ask at each stage? | [Six prompts](docs/en/prompts.md) |
+| How do I build a playable preview from map data? | [Blockout and map format](docs/en/blockout.md) |
+| How do I change lighting and keep the whole party in focus? | [Lighting and depth of field](docs/en/lighting.md) |
 | How do I turn an angled view into routes above and below a bridge? | [Layout and routes](docs/en/layout.md) |
 | Will the new buildings block the road? How do I soften the edges of a wall? | [Models and clearance](docs/en/clearance.md) |
 | How do I vary roofs, windows and doors along a street? | [Materials](docs/en/materials.md) |
 | How do I handle depth of field, pixel trees, outlines and footsteps? | [Camera, seasons and party](docs/en/exploration.md) |
 
 Your coding assistant builds the scene and runs the checks you request. Two Node.js scripts compare the layout data and inspect untextured and textured GLBs. A Blender script checks ground support and headroom along supplied routes. The guides cover commands and data formats. An optional Godot shader draws an outline around hidden characters.
+
+Run `node scripts/audit-art.mjs current.glb accepted/blockout.glb` to spot identical geometry and possible UV issues in two static models. Shared beams can be intentional. Check the game view before deciding what to change.
 
 Model checks work across maps. Add an optional [rules.json](skills/hd2d-world-builder/examples/terraces/rules.json) for project-specific counts or landmark name prefixes.
 
