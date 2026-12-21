@@ -36,20 +36,6 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 Open the generated `index.html`. Walk with WASD and press Space for an overview. Cross the upper bridge and walk underneath it in the harbor, or try the single house on level ground in the grove. For your own map, ask the assistant to turn your chosen plan into [world.json](skills/hd2d-world-builder/examples/terraces/world.json) and [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json). Each build also includes a GLB and a Godot project.
 
-### Seven lighting setups from one camera
-
-Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–7 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
-
-| 1 · Neutral daylight (default) | 2 · Snow at dusk |
-| --- | --- |
-| ![1 · Neutral daylight (default)](docs/images/light/neutral.jpg) | ![2 · Snow at dusk](docs/images/light/snow.jpg) |
-| **3 · Woodland** | **4 · Sunny coast** |
-| ![3 · Woodland](docs/images/light/forest.jpg) | ![4 · Sunny coast](docs/images/light/coast.jpg) |
-| **5 · Overcast** | **6 · Lantern night** |
-| ![5 · Overcast](docs/images/light/overcast.jpg) | ![6 · Lantern night](docs/images/light/lantern.jpg) |
-| **7 · Cavern** | **Neutral · depth of field off** |
-| ![7 · Cavern](docs/images/light/cavern.jpg) | ![Neutral · depth of field off](docs/images/light/sharp.jpg) |
-
 ## Building Whitehearth
 
 **Trace the route first.** The chosen plan, option C, is on the left. On the right is the playable 3D blockout. Start at the orange figure in the lower left and follow the streets to the covered wooden bridge (木廊桥) in the middle of town. The plan also marks the hilltop church (钟楼教堂) and the hot spring (温泉).
@@ -72,6 +58,20 @@ Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–
 > Keep the approved layout. Build an editable street with shared beams and tiles. Turn off textures and check whether the entrances, rooflines and side walls still distinguish adjacent buildings. Scale wall textures in metres and paint each shop window as a complete panel. Compare clay, base color and lighting from the same gameplay camera. List any remaining placeholders.
 
 [Site design and concepts](docs/en/concepts.md) · [Detailed modeling](docs/en/modeling.md) · [Pixel art and atlases](docs/en/pixel-art.md) · [Visual review and GLB inspection](docs/en/review.md)
+
+### Seven lighting setups from one camera
+
+Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–7 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
+
+| 1 · Neutral daylight (default) | 2 · Snow at dusk |
+| --- | --- |
+| ![1 · Neutral daylight (default)](docs/images/light/neutral.jpg) | ![2 · Snow at dusk](docs/images/light/snow.jpg) |
+| **3 · Woodland** | **4 · Sunny coast** |
+| ![3 · Woodland](docs/images/light/forest.jpg) | ![4 · Sunny coast](docs/images/light/coast.jpg) |
+| **5 · Overcast** | **6 · Lantern night** |
+| ![5 · Overcast](docs/images/light/overcast.jpg) | ![6 · Lantern night](docs/images/light/lantern.jpg) |
+| **7 · Cavern** | **Neutral · depth of field off** |
+| ![7 · Cavern](docs/images/light/cavern.jpg) | ![Neutral · depth of field off](docs/images/light/sharp.jpg) |
 
 ## Field guides
 

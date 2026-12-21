@@ -36,20 +36,6 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 出力先の `index.html` を開きます。WASD で移動し、スペースキーで全景に切り替えます。港町では橋の上と橋の下を歩けます。森の宿場は平地に家が 1 軒だけの小さな例です。自分のマップを作るときは、選んだ案をもとに [world.json](skills/hd2d-world-builder/examples/terraces/world.json) と [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json) を作るようアシスタントに頼みます。GLB と Godot プロジェクトも同時に出力されます。
 
-### 同じ視点で 7 種類の光を比べる
-
-生成された `project.godot` を Godot 4.8 の Forward+ で開いて実行します。1〜7 キーで照明を選び、F キーで被写界深度の効果を個別に切り替えます。全景表示ではぼかしが自動的に切れます。以下は港町の仮組みを同じ位置から撮影したものです。
-
-| 1 · 昼の自然光（初期設定） | 2 · 雪の夕暮れ |
-| --- | --- |
-| ![1 · 昼の自然光（初期設定）](docs/images/light/neutral.jpg) | ![2 · 雪の夕暮れ](docs/images/light/snow.jpg) |
-| **3 · 木陰** | **4 · 晴れた海辺** |
-| ![3 · 木陰](docs/images/light/forest.jpg) | ![4 · 晴れた海辺](docs/images/light/coast.jpg) |
-| **5 · 曇天** | **6 · 灯りの夜** |
-| ![5 · 曇天](docs/images/light/overcast.jpg) | ![6 · 灯りの夜](docs/images/light/lantern.jpg) |
-| **7 · 洞窟** | **昼の自然光 · ぼかしなし** |
-| ![7 · 洞窟](docs/images/light/cavern.jpg) | ![昼の自然光 · ぼかしなし](docs/images/light/sharp.jpg) |
-
 ## 「白炉鎮」ができるまで
 
 **まずは道をたどってみる。** 左は採用した C 案の配置図、右はブラウザで歩ける 3D の仮組みです。左下のオレンジ色のキャラクターから、町の中央の木橋（木廊桥）までの道をたどってみてください。図の「钟楼教堂」は丘の上の教会、「山口」は峠を表します。
@@ -72,6 +58,20 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 > 確定した配置を保ち、通り一帯を編集可能なモデルに仕上げてください。梁と瓦は共用して構いません。テクスチャを切っても、隣の家と入口や屋根、側面を見分けられるか確かめます。壁は実寸に合わせ、店の窓には業種に合う一枚絵を貼ります。ゲーム内の同じ視点で、形状、基本色、照明を順に比較し、仮置きのままの部分を報告してください。
 
 [地形と構想図](docs/ja/concepts.md) · [詳細モデル](docs/ja/modeling.md) · [ドット絵と素材集](docs/ja/pixel-art.md) · [実機確認と GLB 検査](docs/ja/review.md)
+
+### 同じ視点で 7 種類の光を比べる
+
+生成された `project.godot` を Godot 4.8 の Forward+ で開いて実行します。1〜7 キーで照明を選び、F キーで被写界深度の効果を個別に切り替えます。全景表示ではぼかしが自動的に切れます。以下は港町の仮組みを同じ位置から撮影したものです。
+
+| 1 · 昼の自然光（初期設定） | 2 · 雪の夕暮れ |
+| --- | --- |
+| ![1 · 昼の自然光（初期設定）](docs/images/light/neutral.jpg) | ![2 · 雪の夕暮れ](docs/images/light/snow.jpg) |
+| **3 · 木陰** | **4 · 晴れた海辺** |
+| ![3 · 木陰](docs/images/light/forest.jpg) | ![4 · 晴れた海辺](docs/images/light/coast.jpg) |
+| **5 · 曇天** | **6 · 灯りの夜** |
+| ![5 · 曇天](docs/images/light/overcast.jpg) | ![6 · 灯りの夜](docs/images/light/lantern.jpg) |
+| **7 · 洞窟** | **昼の自然光 · ぼかしなし** |
+| ![7 · 洞窟](docs/images/light/cavern.jpg) | ![昼の自然光 · ぼかしなし](docs/images/light/sharp.jpg) |
 
 ## 制作ガイド
 

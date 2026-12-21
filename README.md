@@ -36,20 +36,6 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 双击生成目录里的 `index.html`，用 WASD 走路，空格切换鸟瞰。风铃港可以走上高桥再从桥底穿过去。林中驿站只有一层、一栋房子。换地图时让助手把选好的方案写进 [world.json](skills/hd2d-world-builder/examples/terraces/world.json) 和 [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json)，再生成自己的版本。输出也包括可导入的 GLB 和 Godot 工程。
 
-### 同一机位试七种光
-
-在 Godot 4.8 Forward+ 导入生成的 `project.godot` 并运行。按 1 至 7 换光照，按 F 单独开关景深。切到鸟瞰时景深自动关闭。下面是同一张风铃港白模的实机截图，方便观察灯光对墙面和远景的影响。
-
-| 1 · 中性日光（默认） | 2 · 雪暮 |
-| --- | --- |
-| ![1 · 中性日光（默认）](docs/images/light/neutral.jpg) | ![2 · 雪暮](docs/images/light/snow.jpg) |
-| **3 · 林下** | **4 · 海岸日照** |
-| ![3 · 林下](docs/images/light/forest.jpg) | ![4 · 海岸日照](docs/images/light/coast.jpg) |
-| **5 · 阴天** | **6 · 灯夜** |
-| ![5 · 阴天](docs/images/light/overcast.jpg) | ![6 · 灯夜](docs/images/light/lantern.jpg) |
-| **7 · 洞穴** | **中性光 · 关景深** |
-| ![7 · 洞穴](docs/images/light/cavern.jpg) | ![中性光 · 关景深](docs/images/light/sharp.jpg) |
-
 ## 从规划图到能走的白炉镇
 
 **先找路，再盖房子。** 左边是选定的方案 C 规划图，右边是能在浏览器里走的 3D 白模。试着从左下角的橙色小人出发，找到镇子中间的木廊桥。
@@ -72,6 +58,20 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 > 保留已确认的布局，把同一条街做成可编辑精模。相邻住户可以共用木梁和瓦片。先关贴图，检查屋身、入口和侧面是否好辨认。墙面按实长铺，窗景按住户用途各画一整幅。用同一台游戏相机比较灰模、基础色和开灯后的效果，列出还没替换的占位物。
 
 [场地设计与概念图](skills/hd2d-world-builder/references/concepts.md) · [精模与复用](skills/hd2d-world-builder/references/modeling.md) · [像素画与图集](skills/hd2d-world-builder/references/pixel-art.md) · [实机返修与 GLB 复查](skills/hd2d-world-builder/references/review.md)
+
+### 同一机位试七种光
+
+在 Godot 4.8 Forward+ 导入生成的 `project.godot` 并运行。按 1 至 7 换光照，按 F 单独开关景深。切到鸟瞰时景深自动关闭。下面是同一张风铃港白模的实机截图，方便观察灯光对墙面和远景的影响。
+
+| 1 · 中性日光（默认） | 2 · 雪暮 |
+| --- | --- |
+| ![1 · 中性日光（默认）](docs/images/light/neutral.jpg) | ![2 · 雪暮](docs/images/light/snow.jpg) |
+| **3 · 林下** | **4 · 海岸日照** |
+| ![3 · 林下](docs/images/light/forest.jpg) | ![4 · 海岸日照](docs/images/light/coast.jpg) |
+| **5 · 阴天** | **6 · 灯夜** |
+| ![5 · 阴天](docs/images/light/overcast.jpg) | ![6 · 灯夜](docs/images/light/lantern.jpg) |
+| **7 · 洞穴** | **中性光 · 关景深** |
+| ![7 · 洞穴](docs/images/light/cavern.jpg) | ![中性光 · 关景深](docs/images/light/sharp.jpg) |
 
 ## 参考指南
 
