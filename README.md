@@ -6,7 +6,7 @@
 
 [下载 Skill 安装包](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip)　[阅读主流程](skills/hd2d-world-builder/SKILL.md)　[反馈问题](https://github.com/Return7-T/hd2d-world-builder/issues)
 
-**当前工作版**　想试下面的新功能，直接复制本分支的 [Skill 文件夹](skills/hd2d-world-builder)。上方下载链接指向最近一次正式发布。先用[六阶段提示词](skills/hd2d-world-builder/references/prompts.md)选走法，再用[场地设计指南](skills/hd2d-world-builder/references/scene-adaptation.md)把地形、气候和活动落实到模型上。
+**[v0.4.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.4.0)**　新增环泉市集和潮汐林两张示例地图。用[六阶段提示词](skills/hd2d-world-builder/references/prompts.md)规划路线，按[场地设计指南](skills/hd2d-world-builder/references/scene-adaptation.md)把地形和当地生活融进地图。生成白模时会同时得到米制规划图，还能沿路检查角色和地标有没有被挡住。
 
 ![白炉镇的 Godot 实机鸟瞰图，左上是钟楼，木廊桥横跨镇中央，右边的山路通往温泉](docs/images/whitehearth.jpg)
 

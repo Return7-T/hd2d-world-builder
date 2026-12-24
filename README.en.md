@@ -6,7 +6,7 @@ You can see the bell tower from the town gate. How do you get there if the road 
 
 [Download Skill](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip) · [Workflow](docs/en/guide.md) · [Issues](https://github.com/Return7-T/hd2d-world-builder/issues)
 
-**Working version**　To try these changes, copy the [Skill directory](skills/hd2d-world-builder) from this branch. The download above points to the latest stable release. Start with the [six prompts](docs/en/prompts.md) and use the [scene guide](docs/en/scene-adaptation.md) to connect terrain, weather and everyday activities to the layout.
+**[v0.4.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.4.0)** adds an oasis market and a tidal forest. Plan a route with the [six prompts](docs/en/prompts.md), then use the [scene guide](docs/en/scene-adaptation.md) to shape the map around terrain and daily life. Each blockout now includes a scale plan in metres. You can also check where the player or a landmark disappears from view along the route.
 
 ![Whitehearth in Godot, with the bell tower at the upper left, a covered bridge in the middle and the path to the hot spring on the right](docs/images/whitehearth.jpg)
 

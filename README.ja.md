@@ -6,7 +6,7 @@
 
 [ダウンロード](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip) · [制作の流れ](docs/ja/guide.md) · [不具合報告](https://github.com/Return7-T/hd2d-world-builder/issues)
 
-**開発版**　新機能を試すには、このブランチの [スキルフォルダー](skills/hd2d-world-builder) をコピーしてください。上のダウンロード先は最新の正式版です。[6 段階のプロンプト](docs/ja/prompts.md) で道筋を決め、[地形に合わせる手順](docs/ja/scene-adaptation.md) で気候と暮らしを建物や足元に反映します。
+**[v0.4.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.4.0)**　「オアシスの市場」と「潮の森」の作例を追加しました。[6 段階のプロンプト](docs/ja/prompts.md)で道筋を決め、[地形に合わせる手順](docs/ja/scene-adaptation.md)を参考に、その土地の地形や暮らしをマップに反映します。仮組みと一緒にメートル単位の平面図を出力できます。道中で主人公や目印が隠れる場所も確認できます。
 
 ![Godot で動く雪の町「白炉鎮」の全景。左上に鐘楼、中央に屋根付きの木橋、右側に温泉へ続く道が見える](docs/images/whitehearth.jpg)
 
