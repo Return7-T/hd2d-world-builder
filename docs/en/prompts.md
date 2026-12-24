@@ -2,6 +2,8 @@
 
 [Home](../../README.en.md) · [Workflow](guide.md) · [简体中文](../../skills/hd2d-world-builder/references/prompts.md) · **English** · [日本語](../ja/prompts.md)
 
+[Site](scene-adaptation.md) · [Camera](view-checks.md) · [Surfaces](surfaces.md)
+
 Start at the stage you need. Replace the brackets and attach the latest approved files. Tell the assistant which parts are fixed and which image tools and budget it may use.
 
 ## 1. Compare routes

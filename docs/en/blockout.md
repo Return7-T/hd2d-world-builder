@@ -2,18 +2,22 @@
 
 [Home](../../README.en.md) · [Workflow](guide.md) · [简体中文](../../skills/hd2d-world-builder/references/blockout.md) · **English** · [日本語](../ja/blockout.md)
 
+[Site](scene-adaptation.md) · [Camera](view-checks.md) · [Surfaces](surfaces.md)
+
 Use Node.js 18+ from the installed Skill folder. Three.js is bundled. Each output directory must be new or empty. Copy [the harbor](../../skills/hd2d-world-builder/examples/terraces) or [the grove](../../skills/hd2d-world-builder/examples/grove) to start your own project.
 
 ```sh
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
 ```
 
 Both tools read routes.json beside world.json. An explicit path can be added as the last argument. Without routes only the standing points are checked.
 
 - Open index.html offline. Use WASD or arrows, Shift to run, Space for overview, drag to rotate, wheel to zoom, R to reset. The on-screen joystick works on touchscreens.
-- Import project.godot in Godot 4.8 Forward+. Use B for overview, N for the next spot, R to reset, H for the HUD, 1–7 for [lighting](lighting.md), F for depth of field.
+- Import project.godot in Godot 4.8 Forward+. Use B for overview, N for the next spot, R to reset, H for the HUD, 1–8 for [lighting](lighting.md), F for depth of field and V to preview the water material.
 - Import blockout.glb for the meshes and materials. Movement, lighting and camera logic live in the preview scripts. Edit the source data and regenerate in a fresh folder.
 
 ## Format v1
@@ -25,7 +29,7 @@ Use metres. X points right, Z points south and Y points up. Point arrays use **[
 | version, name | 1 and the map name |
 | player | Optional height, radius and step. Defaults are 1.8, 0.32 and 0.35 m. |
 | floors | Named rectangles with x < X, z < Z and elevation y. For slopes set axis to x or z and end to the height at the larger coordinate. Types include land, deck, bridge, ramp and stairs. |
-| solids | Rectangles from y to absolute top. Use box, house, tower or tree. |
+| solids | Rectangles from y to absolute top. Use box, water, house, tower or tree. Box and water can also use an outline. |
 | lights | Optional lamp centers with x, z and y. The posts block movement. |
 | spots | At least one [name,x,z,y]. The first is the spawn. Give stacked paths separate heights. |
 | routes.json | Each polyline has at least two points. Only its last point may have a fourth value of false, indicating that the last segment must be blocked. |

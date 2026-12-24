@@ -15,12 +15,18 @@ var body_height := 1.8
 var radius := .32
 var max_step := .35
 var preset := "neutral"
+var water_preview := false
 var rim: Array[Vector2] = []
 var geometry: Node3D
 var hidden_parts: Array[MeshInstance3D] = []
 
 func _ready():
     world = JSON.parse_string(FileAccess.get_file_as_string("res://walk-data.json"))
+    for b in world.solids:
+        if not b.has("outline"): continue
+        var polygon := PackedVector2Array()
+        for pos in b.outline: polygon.append(Vector2(pos[0],pos[1]))
+        b.polygon = polygon
     body_height = world.player.height
     radius = world.player.radius
     max_step = world.player.step
@@ -79,7 +85,8 @@ func _ready():
     warp(0)
 
 func inside(f: Dictionary,x: float,z: float) -> bool:
-    return x>=f.x-.00001 and x<=f.X+.00001 and z>=f.z-.00001 and z<=f.Z+.00001
+    if x<f.x-.000001 or x>f.X+.000001 or z<f.z-.000001 or z>f.Z+.000001: return false
+    return not f.has("polygon") or Geometry2D.is_point_in_polygon(Vector2(x,z),f.polygon)
 
 func level(f: Dictionary,x: float,z: float) -> float:
     if f.axis=="x": return lerpf(f.y,f.end,(x-f.x)/(f.X-f.x))
@@ -127,12 +134,41 @@ func warp(i: int):
     overview = false
     refresh(0.)
 
+func view_at(p: Vector3) -> Dictionary:
+    var settings: Dictionary = world.get("camera",{})
+    if settings.is_empty():
+        return {"distance":26.5*body_height/1.8,"pitch":29.,"lift":body_height*.77,"ahead":0.,"fov":24.5,"farFocus":0.}
+    var total := 0.
+    var result := {"distance":0.,"pitch":0.,"fov":0.,"lift":0.,"ahead":0.,"farFocus":0.}
+    for cue in settings.cues:
+        var w := 1.-smoothstep(0.,float(cue.radius),p.distance_to(Vector3(cue.x,cue.y,cue.z)))
+        total += w
+        for k in result: result[k] += w*float(cue.settings[k])
+    for k in result:
+        result[k] = float(settings[k])*maxf(0.,1.-total)+float(result[k])/maxf(1.,total)
+    return result
+
+func toggle_water():
+    water_preview = not water_preview
+    for m in geometry.find_children("Water_*","MeshInstance3D",true,false):
+        if not water_preview:
+            m.material_override = null
+            continue
+        var tint: Color = Color(world.solids[String(m.name).get_slice("_",1).to_int()].get("tint","27989d"))
+        var surface := ShaderMaterial.new()
+        surface.shader = load("res://pixel_water.gdshader")
+        surface.set_shader_parameter("mid",tint)
+        surface.set_shader_parameter("deep",tint.darkened(.53))
+        surface.set_shader_parameter("shallows",tint.lightened(.33))
+        m.material_override = surface
+
 func _unhandled_key_input(event):
     if not event.pressed or event.echo: return
-    if event.keycode>=KEY_1 and event.keycode<=KEY_7:
-        preset = ["neutral","snow","forest","coast","overcast","lantern","cavern"][event.keycode-KEY_1]
+    if event.keycode>=KEY_1 and event.keycode<=KEY_8:
+        preset = ["neutral","snow","forest","coast","overcast","lantern","cavern","dry"][event.keycode-KEY_1]
         rig.set_look(preset)
     match event.keycode:
+        KEY_V: toggle_water()
         KEY_F: rig.depth_enabled = not rig.depth_enabled
         KEY_B: overview = not overview
         KEY_R: warp(0)
@@ -153,12 +189,14 @@ func _physics_process(delta):
 func refresh(delta: float):
     actor.position = point
     var aspect := get_viewport().get_visible_rect().size.aspect()
-    var dist := extent*3.05/minf(aspect,1.) if overview else 26.5*body_height/1.8
-    var pitch := deg_to_rad(46. if overview else 29.)
-    var target := center if overview else point+Vector3.UP*body_height*.77
+    var v := view_at(point)
+    var dist := extent*3.05/minf(aspect,1.) if overview else float(v.distance)
+    var pitch := deg_to_rad(46. if overview else float(v.pitch))
+    var target := center if overview else point+Vector3(0.,v.lift,-v.ahead)
+    cam.fov = 24.5 if overview else v.fov
     cam.position = target+Vector3(0,sin(pitch),cos(pitch))*dist
     cam.look_at(target)
-    rig.focus([point],body_height,overview,delta)
+    rig.focus([point],body_height,overview,delta,v.farFocus)
     # Temporary occlusion treatment is confined to this whitebox.
     for part in hidden_parts: part.transparency = 0.
     hidden_parts.clear()
@@ -169,4 +207,4 @@ func refresh(delta: float):
             if bounds.end.y>point.y+.1 and bounds.intersects_segment(ray,cam.position)!=null:
                 m.transparency = .86
                 hidden_parts.append(m)
-    label.text = "%s    ·    %s    ·    %.1f m    ·    DOF %s\nWASD / ↑ ↓ ← →    Shift · Run    N · Next    R · Home    B · Overview    F · Focus    H · HUD\n1 Neutral    2 Snow    3 Forest    4 Coast    5 Overcast    6 Lantern    7 Cavern" % [world.name,preset,point.y,"on" if rig.lens.dof_blur_far_enabled else "off"]
+    label.text = "%s    ·    %s    ·    %.1f m    ·    DOF %s\nWASD / ↑ ↓ ← →    Shift · Run    N · Next    R · Home    B · Overview    F · Focus    V · Water    H · HUD\n1 Neutral    2 Snow    3 Forest    4 Coast    5 Overcast    6 Lantern    7 Cavern    8 Dry" % [world.name,preset,point.y,"on" if rig.lens.dof_blur_far_enabled else "off"]

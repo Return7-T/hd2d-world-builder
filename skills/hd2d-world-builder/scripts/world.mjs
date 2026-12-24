@@ -8,6 +8,82 @@ const rect = (f,key) => {
   fail(f && [f.x,f.z,f.X,f.Z].every(num) && f.x<f.X && f.z<f.Z,key+' needs x < X, z < Z')
   fail(num(f.y),key+'.y must be a height')
 }
+// An outline is an extruded, closed, simple ring in metres on the X/Z plane.
+// Derive its bounding box once, then run an exact edge-inclusive test only on near points.
+export const cross2=([a,b],[c,d],[e,f])=>(c-a)*(f-b)-(d-b)*(e-a)
+const onEdge=(a,b,p)=>Math.abs(cross2(a,b,p))<1e-7 && [0,1].every(k=>
+  p[k]>=Math.min(a[k],b[k])-1e-7 && p[k]<=Math.max(a[k],b[k])+1e-7)
+function outlineBox(b,key){
+  const p=list(b.outline,key+'.outline')
+  const n=p.length
+  fail(n>=3&&n<=512&&p.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(num)),
+    key+'.outline expects 3–512 [x,z] vertices, no repeated closing point')
+  const xs=p.map(t=>t[0]),zs=p.map(t=>t[1])
+  const bounds={x:Math.min(...xs),X:Math.max(...xs),z:Math.min(...zs),Z:Math.max(...zs)}
+  for(const k of Object.keys(bounds))fail(!(k in b)||b[k]===bounds[k],key+'.'+k+' conflicts with outline; omit bounding coordinates')
+  for(let i=0;i<n;i++){
+    const a=p[i],c=p[(i+1)%n]
+    fail(Math.abs(cross2(p[(i+n-1)%n],a,c))>1e-7,key+' remove repeated or collinear vertex '+i)
+    for(let j=i+2;j<n;j++){
+      if(!i&&j===n-1)continue
+      const d=p[j],e=p[(j+1)%n]
+      const crossing=cross2(a,c,d)*cross2(a,c,e)<0 && cross2(d,e,a)*cross2(d,e,c)<0
+      fail(!crossing&&![d,e].some(t=>onEdge(a,c,t))&&![a,c].some(t=>onEdge(d,e,t)),
+        key+' outline self-intersects at edges '+i+' and '+j)
+    }
+  }
+  return {...b,...bounds}
+}
+export function inOutline(p,x,z){
+  let odd=false
+  for(let i=0,j=p.length-1;i<p.length;j=i++){
+    const a=p[i],b=p[j]
+    if(onEdge(a,b,[x,z]))return true
+    if((a[1]>z)!==(b[1]>z) && x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])odd=!odd
+  }
+  return odd
+}
+
+const viewFields=['pitch','distance','fov','lift','ahead','farFocus']
+function lens(input,player,spots){
+  const base={pitch:29,distance:26.5*player.height/1.8,fov:24.5,lift:player.height*.77,ahead:0,farFocus:0}
+  const exists=s=>label(s)&&spots.filter(t=>t[0]===s).length===1
+  function settings(row,key,defaults){
+    fail(row&&typeof row==='object'&&!Array.isArray(row),key+' must be an object')
+    const out={...defaults}
+    for(const field of viewFields)if(field in row)out[field]=row[field]
+    fail(Object.values(out).every(num)&&out.pitch>=5&&out.pitch<=85&&out.fov>=8&&out.fov<=100&&out.distance>.1&&out.farFocus>=0,
+      key+' expects pitch 5–85°, vertical fov 8–100°, distance > 0.1 m and finite offsets (farFocus ≥ 0)')
+    return out
+  }
+  const fallback=settings(input,'camera',base)
+  const cues=list(input.cues===undefined?[]:input.cues,'camera.cues').map((c,i)=>{
+    const key='camera.cues['+i+']'
+    fail(c&&exists(c.spot)&&num(c.radius)&&c.radius>0,key+' needs a unique existing spot and radius > 0')
+    const [,x,z,y]=spots.find(t=>t[0]===c.spot)
+    return {x,z,y,radius:c.radius,settings:settings(c,key,fallback)}
+  })
+  const targets=list(input.targets===undefined?[]:input.targets,'camera.targets')
+  for(const [i,t] of targets.entries())fail(t&&exists(t.spot)&&label(t.label)&&Array.isArray(t.at)&&t.at.length===3&&
+    t.at.every(num)&&(t.margin===undefined||num(t.margin)&&t.margin>=0&&t.margin<.5),
+    'camera.targets['+i+'] needs unique spot, label, at [x,z,y] and optional margin 0..0.49')
+  return {...fallback,cues,targets}
+}
+// Same spatial easing as the Godot template. Include Y so bridges and passages can differ.
+export function viewAt(w,p){
+  const c=w.camera||lens({},w.player,w.spots), out={}
+  const weights=c.cues.map(t=>{
+    const a=Math.max(0,1-Math.hypot(t.x-p.x,t.y-p.y,t.z-p.z)/t.radius)
+    return a*a*(3-2*a)
+  })
+  const sum=weights.reduce((a,b)=>a+b,0)
+  for(const k of viewFields){
+    out[k]=c[k]*Math.max(0,1-sum)
+    for(const [i,v] of weights.entries())out[k]+=c.cues[i].settings[k]*v/Math.max(1,sum)
+  }
+  return out
+}
+
 export function prepare(raw) {
   fail(raw && typeof raw==='object' && !Array.isArray(raw),'Expected world.json object')
   const legacy=raw.version===undefined
@@ -19,12 +95,14 @@ export function prepare(raw) {
   const floors=list(raw.floors,'floors').map((value,i)=>{
     const key='floors['+i+']'
     rect(value,key)
+    fail(!('outline' in value),key+' use outlines on water and box solids only')
     const f={type:'land',axis:'',end:value.y,thickness:0.22,...value}
     fail(label(f.name),key+' needs a name')
     fail(['','x','z'].includes(f.axis)&&num(f.end)&& (f.axis || f.end===f.y),key+' invalid axis/end')
     fail(!f.axis || num(value.end),key+' slope needs an end height')
     fail(num(f.thickness) && f.thickness>0,key+' invalid thickness')
     fail(['land','stairs','ramp','deck','bridge'].includes(f.type),key+' unknown type')
+    if('tint' in f)fail(typeof f.tint==='string'&&/^[a-f0-9]{6}$/i.test(f.tint),key+' expects six hex digits for tint')
     return f
   })
   fail(floors.length,'Empty floors')
@@ -37,6 +115,11 @@ export function prepare(raw) {
   }
   const solids=list(raw.solids===undefined?[]:raw.solids,'solids').map((b,i)=>{
     const key='solids['+i+']'
+    fail(b&&typeof b==='object',key+' must be an object')
+    if('outline' in b){
+      fail(['box','water'].includes(b.kind||'box')&&!b.slope,key+' outline is for box or water only')
+      b=outlineBox(b,key)
+    }
     rect(b,key)
     fail(num(b.top)&&b.top>b.y,key+' expects top > y')
     if(b.slope) {
@@ -44,7 +127,14 @@ export function prepare(raw) {
       rect(b.slope,key+'.slope')
       fail(['x','z'].includes(b.slope.axis)&&num(b.slope.end),key+'.slope invalid')
     }
-    if(b.kind!==undefined) fail(['box','house','tower','tree'].includes(b.kind),key+' unknown kind')
+    if(b.kind!==undefined) fail(['box','water','house','tower','tree'].includes(b.kind),key+' unknown kind')
+    if('tint' in b)fail(typeof b.tint==='string'&&/^[a-f0-9]{6}$/i.test(b.tint),key+' expects six hex digits for tint')
+    const building=['house','tower'].includes(b.kind)
+    if('roof' in b)fail(building&&['gable','flat','dome','pyramid'].includes(b.roof),key+' invalid roof or kind')
+    if('facing' in b)fail(building&&['N','E','S','W'].includes(b.facing),key+' invalid facing or kind')
+    if('crown' in b)fail(b.kind==='tree'&&['fan','round','conifer'].includes(b.crown),key+' invalid crown or kind')
+    if('spread' in b)fail(b.kind==='tree'&&num(b.spread)&&b.spread>0,key+' invalid tree spread')
+    if(b.spread>Math.min(b.X-b.x,b.Z-b.z))fail(b.top-b.y>player.height+.1,key+' wide crown needs clearance above the player')
     return b
   })
   const lights=list(raw.lights===undefined?[]:raw.lights,'lights')
@@ -59,13 +149,15 @@ export function prepare(raw) {
   fail(spots.length,'spots[0] must be the spawn')
   for(const [i,s] of spots.entries()) fail(Array.isArray(s)&&s.length===4&&label(s[0])&&s.slice(1).every(num),'spots['+i+'] expects [name,x,z,y]')
   fail(legacy || label(raw.name),'Map name required')
-  return {name:raw.name||'Blockout',player,floors,solids,spots,lights}
+  const result={name:raw.name||'Blockout',player,floors,solids,spots,lights}
+  if(raw.camera!==undefined)result.camera=lens(raw.camera,player,spots)
+  return result
 }
 export function heightAt(f,x,z) {
   const t=f.axis==='x'?(x-f.x)/(f.X-f.x):f.axis==='z'?(z-f.z)/(f.Z-f.z):0
   return f.y+t*(f.end-f.y)
 }
-const inside=(b,x,z)=>x>=b.x-1e-6&&x<=b.X+1e-6&&z>=b.z-1e-6&&z<=b.Z+1e-6
+const inside=(b,x,z)=>x>=b.x-1e-6&&x<=b.X+1e-6&&z>=b.z-1e-6&&z<=b.Z+1e-6&&(!b.outline||inOutline(b.outline,x,z))
 const rim=Array.from({length:8},(_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)])
 export function ground(w,x,z,prev) {
   let floor=null, y=prev, best=w.player.step+1e-6

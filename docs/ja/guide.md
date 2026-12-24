@@ -2,6 +2,8 @@
 
 [ホーム](../../README.ja.md) · [简体中文](../../skills/hd2d-world-builder/SKILL.md) · [English](../en/guide.md) · **日本語**
 
+[地形](scene-adaptation.md) · [視線](view-checks.md) · [地表](surfaces.md)
+
 一文のアイデア、斜めから見たラフ、仮組み、制作途中のシーンのどこからでも始められます。ここでは [hd2d-world-builder](../../skills/hd2d-world-builder/SKILL.md) の手順を日本語で解説します。
 
 最初にプロジェクトの取り決めと引き継ぎメモを読み、最後に確認が済んだ工程から再開します。依頼された工程に合わせて成果物を用意し、進捗、残りの作業、保存先、確認方法を記録します。有料の画像生成を使う前に、既存の素材と生成履歴を確認してください。ツールと予算は依頼者の指定に従います。手持ちの素材を使う方法や、プロンプトを渡して後から画像を取り込む方法も選べます。
@@ -25,9 +27,11 @@
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
 ```
 
-オフラインで `index.html` を開き、WASD で移動します。スペースキーで全景に切り替えます。GLB には形状とマテリアルが入っています。Godot 4.8 の Forward+ で `project.godot` を開いて実行すると、1〜7 キーで昼の自然光、雪の夕暮れ、木陰、海辺、曇天、灯りの夜、洞窟を選べます。洞窟では直射光が消えるので、道がわかるように局所光を置きます。F でぼかし、B で全景表示を切り替えます。[照明スクリプト](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd)を組み込む場合は、既存の構図を保ったまま `attach` を一度呼び出します。カメラを移動した後で、全員の足元の座標を `focus` に渡します。
+オフラインで `index.html` を開き、WASD で移動します。スペースキーで全景に切り替えます。GLB には形状とマテリアルが入っています。Godot 4.8 の Forward+ で `project.godot` を開いて実行すると、1〜8 キーで昼の自然光、雪の夕暮れ、木陰、海辺、曇天、灯りの夜、洞窟、乾いた日差しを選べます。洞窟では直射光が消えるので、道がわかるように局所光を置きます。F でぼかし、B で全景表示を切り替えます。[照明スクリプト](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd)を組み込む場合は、既存の構図を保ったまま `attach` を一度呼び出します。カメラを移動した後で、全員の足元の座標を `focus` に渡します。
 
 ## 形を作り込み、質感を加える
 

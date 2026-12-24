@@ -20,7 +20,7 @@ const save=(name,data)=>fs.writeFileSync(name,JSON.stringify(data))
 const read=name=>JSON.parse(fs.readFileSync(name,'utf8'))
 const rules='examples/terraces/rules.json'
 try {
-  for(const example of ['terraces','grove']){
+  for(const example of ['terraces','grove','basin','estuary']){
     const src='examples/'+example+'/world.json'
     const out=path.join(tmp,example)
     const result=path.join(out,'world.json'), routes=path.join(out,'routes.json')
@@ -28,8 +28,18 @@ try {
     run('scripts/check-world.mjs',[src])
     run('scripts/blockout.mjs',[src,out])
     run('scripts/blockout.mjs',[src,out],/new or empty/)
-    for(const f of ['project.godot','preview.gd','preview.tscn','hd2d_light.gd','walk-data.json']){
+    for(const f of ['project.godot','preview.gd','preview.tscn','hd2d_light.gd','walk-data.json','plan.svg']){
       assert.ok(fs.statSync(path.join(out,f)).size>0,f)
+    }
+    if(['basin','estuary'].includes(example)){
+      const plan=fs.readFileSync(path.join(out,'plan.svg'),'utf8')
+      assert.match(plan,/<svg [^>]*viewBox=/)
+      assert.ok(plan.includes('ROUTE 1'))
+      for(const extra of [[],['--model',model[2]]]){
+        const v=JSON.parse(run('scripts/check-views.mjs',[src,'--route','all',...extra]))
+        assert.equal(v.issueCount,0)
+        assert.ok(v.targets>0&&v.routeSamples>50)
+      }
     }
     const html=fs.readFileSync(path.join(out,'index.html'),'utf8')
     assert.doesNotMatch(html,/<script[^>]*\bsrc\s*=|\/\*(?:THREE|MAP|APP)\*\//i)
@@ -71,7 +81,7 @@ try {
     assert.ok(second.uvReview.some(x=>x.notes.some(n=>n.zeroAreaUVTriangles>0)))
     assert.ok(!second.matchingBaseline.flatMap(group=>group.current).some(n=>n.endsWith('Copied part')))
     run('scripts/audit-art.mjs',[result],/Expected GLB/)
-    run('scripts/check-modeling.mjs',[...model,rules],example==='grove'?/Expected .*Floor_/:null)
+    if(['grove','terraces'].includes(example))run('scripts/check-modeling.mjs',[...model,rules],example==='grove'?/Expected .*Floor_/:null)
     run('scripts/check-stage.mjs',model,/texture|base color/i)
     const accepted=read(result), paths=read(routes)
     save(result,{...accepted,name:accepted.name+' changed'})

@@ -8,6 +8,7 @@ const LOOKS = {
     "coast": ["bde2ff", .72, "fff1ce", 1.08, "a6dcec", "ffe0ad", .26, .38],
     "overcast": ["c3ced1", .67, "dbe2df", .29, "9eaeb2", "ffc189", .94, .68],
     "lantern": ["8684af", .32, "a2acd9", .19, "534f74", "ffb361", 1.66, .72],
+    "dry": ["adc2f8", .52, "ffe1ad", .94, "efba90", "ffac52", .5, .33],
     "cavern": ["96afa9", .29, "a8bab9", 0., "344546", "ffb875", 1.78, .58]
 }
 var camera: Camera3D
@@ -78,7 +79,7 @@ func set_look(preset: String) -> void:
 
 ## Call after the camera follows the party. Feet are global positions.
 ## The view and lens can change without moving the camera or changing the palette.
-func focus(feet: Array, height := 1.8, overview := false, delta := 0.0) -> void:
+func focus(feet: Array, height := 1.8, overview := false, delta := 0.0, far_focus := 0.0) -> void:
     var active := depth_enabled and not overview and not feet.is_empty() and blur > 0.0
     if RenderingServer.get_current_rendering_method() == "gl_compatibility": active = false
     lens.dof_blur_far_enabled = active
@@ -88,14 +89,14 @@ func focus(feet: Array, height := 1.8, overview := false, delta := 0.0) -> void:
     var axis := camera.global_basis.z
     var center: float = axis.dot(eye - feet[0] - Vector3.UP * height * .75)
     env.fog_depth_begin = maxf(.1,center * (.78 if overview else .954))
-    env.fog_depth_end = maxf(env.fog_depth_begin+1.,center + (maxf(90.,center) if overview else 23.))
+    env.fog_depth_end = maxf(env.fog_depth_begin+1.,center + (maxf(90.,center) if overview else 23.+maxf(0.,far_focus)))
     env.fog_depth_curve = 1.4
     sun.directional_shadow_max_distance = maxf(24., center+41.)
     if not active:
         focus_range = Vector2.ZERO
         return
     var lo := center-margin
-    var hi := center+margin
+    var hi := center+margin+maxf(0.,far_focus)
     for foot in feet:
         var a: float = axis.dot(eye-foot)
         var b: float = axis.dot(eye-foot-Vector3.UP*height)

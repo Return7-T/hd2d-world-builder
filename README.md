@@ -6,7 +6,7 @@
 
 [下载 Skill 安装包](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip)　[阅读主流程](skills/hd2d-world-builder/SKILL.md)　[反馈问题](https://github.com/Return7-T/hd2d-world-builder/issues)
 
-**[v0.3.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.3.0)**　新增可离线试走的白模生成器、两张示例地图和七套 Godot 灯光。用[六阶段提示词](skills/hd2d-world-builder/references/prompts.md)继续做精模和像素贴图，或从[画面返修](skills/hd2d-world-builder/references/review.md)开始排查已有场景。
+**当前工作版**　想试下面的新功能，直接复制本分支的 [Skill 文件夹](skills/hd2d-world-builder)。上方下载链接指向最近一次正式发布。先用[六阶段提示词](skills/hd2d-world-builder/references/prompts.md)选走法，再用[场地设计指南](skills/hd2d-world-builder/references/scene-adaptation.md)把地形、气候和活动落实到模型上。
 
 ![白炉镇的 Godot 实机鸟瞰图，左上是钟楼，木廊桥横跨镇中央，右边的山路通往温泉](docs/images/whitehearth.jpg)
 
@@ -32,9 +32,24 @@
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
+node scripts/check-views.mjs examples/basin/world.json --route all
 ```
 
 双击生成目录里的 `index.html`，用 WASD 走路，空格切换鸟瞰。风铃港可以走上高桥再从桥底穿过去。林中驿站只有一层、一栋房子。换地图时让助手把选好的方案写进 [world.json](skills/hd2d-world-builder/examples/terraces/world.json) 和 [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json)，再生成自己的版本。输出也包括可导入的 GLB 和 Godot 工程。
+
+## 换一块地，路也跟着变
+
+同样从入口去找地标，环泉市集让玩家绕开深水，走完一圈可以换边下坡。潮汐林没有房子，路线由潮沟和栈桥决定。两份示例都能生成米制规划图 `plan.svg`、可走白模和 Godot 预览。
+
+| 环泉市集 · 白模 | 同一机位 · 另做精模与像素素材后 |
+| --- | --- |
+| ![环泉市集 · 白模](docs/images/adaptation/basin-blockout.jpg) | ![同一机位 · 另做精模与像素素材后](docs/images/adaptation/basin.jpg) |
+
+白模生成器输出左图所用的结构。右图另用 Blender 建模、制作贴图并在 Godot 接入地表与水面材质。安装包提供方法、示例数据和模板，不含成品镇子。
+
+[视线与路线检查](skills/hd2d-world-builder/references/view-checks.md) · [地表、反射和图集](skills/hd2d-world-builder/references/surfaces.md) · [潮汐林白模](docs/images/adaptation/estuary.jpg)
 
 ## 从规划图到能走的白炉镇
 
@@ -59,9 +74,9 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 [场地设计与概念图](skills/hd2d-world-builder/references/concepts.md) · [精模与复用](skills/hd2d-world-builder/references/modeling.md) · [像素画与图集](skills/hd2d-world-builder/references/pixel-art.md) · [实机返修与 GLB 复查](skills/hd2d-world-builder/references/review.md)
 
-### 同一机位试七种光
+### 同一机位试八种光
 
-在 Godot 4.8 Forward+ 导入生成的 `project.godot` 并运行。按 1 至 7 换光照，按 F 单独开关景深。切到鸟瞰时景深自动关闭。下面是同一张风铃港白模的实机截图，方便观察灯光对墙面和远景的影响。
+在 Godot 4.8 Forward+ 导入生成的 `project.godot` 并运行。按 1 至 8 换光照，按 F 单独开关景深。切到鸟瞰时景深自动关闭。下面是同一张风铃港白模的实机截图，方便观察灯光对墙面和远景的影响。
 
 | 1 · 中性日光（默认） | 2 · 雪暮 |
 | --- | --- |
@@ -70,8 +85,10 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 | ![3 · 林下](docs/images/light/forest.jpg) | ![4 · 海岸日照](docs/images/light/coast.jpg) |
 | **5 · 阴天** | **6 · 灯夜** |
 | ![5 · 阴天](docs/images/light/overcast.jpg) | ![6 · 灯夜](docs/images/light/lantern.jpg) |
-| **7 · 洞穴** | **中性光 · 关景深** |
-| ![7 · 洞穴](docs/images/light/cavern.jpg) | ![中性光 · 关景深](docs/images/light/sharp.jpg) |
+| **7 · 洞穴** | **8 · 干燥日照** |
+| ![7 · 洞穴](docs/images/light/cavern.jpg) | ![8 · 干燥日照](docs/images/light/dry.jpg) |
+
+[中性光 · 关景深](docs/images/light/sharp.jpg)
 
 ## 参考指南
 
@@ -95,7 +112,7 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 目前主要做室外区域。白模试过浏览器和 Godot，完整场景在 Godot 桌面端跑通过。Unity 和 Unreal 的完整流程还没验证。生成图片时可以接自己的工具，或手动导入已有素材。建模和试玩需要本机有对应软件。
 
-包内含制作流程、分阶段提示词、两套示例数据、生成器、检查脚本和模板。离线组件保留 [Three.js 授权](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt)。白炉镇游戏、成品地图和角色素材另行制作。
+包内含制作流程、分阶段提示词、四套示例数据、生成器、检查脚本和模板。离线组件保留 [Three.js 授权](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt)。白炉镇游戏、成品地图和角色素材另行制作。
 
 欢迎带上引擎版本、想走的路线、实际截图和复现步骤来提 Issue，记得去掉密钥和私人配置。
 

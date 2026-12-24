@@ -2,6 +2,8 @@
 
 [ホーム](../../README.ja.md) · [制作の流れ](guide.md) · [简体中文](../../skills/hd2d-world-builder/references/prompts.md) · [English](../en/prompts.md) · **日本語**
 
+[地形](scene-adaptation.md) · [視線](view-checks.md) · [地表](surfaces.md)
+
 必要な工程から使えます。［ ］を具体的な内容に置き換え、確認済みのファイルを添付してください。変更しない箇所、使用してよい画像生成ツール、予算も伝えます。
 
 ## 1. 道のつながり方を選ぶ

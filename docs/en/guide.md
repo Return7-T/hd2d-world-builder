@@ -2,6 +2,8 @@
 
 [Home](../../README.en.md) · [简体中文](../../skills/hd2d-world-builder/SKILL.md) · **English** · [日本語](../ja/guide.md)
 
+[Site](scene-adaptation.md) · [Camera](view-checks.md) · [Surfaces](surfaces.md)
+
 Start from a sentence, an angled sketch, a blockout, or an existing scene. The installed Skill is [hd2d-world-builder](../../skills/hd2d-world-builder/SKILL.md). This page explains its workflow in English.
 
 Check the project conventions and handoff notes first. Resume from the last approved stage and deliver the stage the user asks for. Record what is ready, what remains, where the files are, and how to verify them. For paid image generation, check prior runs and existing assets first. Respect the user’s choice of tool and budget. They can also supply artwork or use prompts for manual import.
@@ -25,9 +27,11 @@ Use Node.js 18+ in the Skill directory. Start with a copy of [the sample map](..
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
 ```
 
-Open `index.html` offline to walk with WASD. Space toggles the overview. The GLB contains geometry and materials. Import `project.godot` in Godot 4.8 Forward+ for the playable preview. Press 1–7 for neutral daylight, snowy dusk, woodland, coast, overcast, lantern night or cavern. Cavern sets direct sunlight to zero. Place local lights where the player needs to read the route. F toggles depth of field. B switches to a sharp overview. When integrating [the light script](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd), call `attach` once, then pass the whole party’s foot positions to `focus` after the camera moves. Keep the original camera framing.
+Open `index.html` offline to walk with WASD. Space toggles the overview. The GLB contains geometry and materials. Import `project.godot` in Godot 4.8 Forward+ for the playable preview. Press 1–8 for neutral daylight, snowy dusk, woodland, coast, overcast, lantern night, cavern or dry daylight. Cavern sets direct sunlight to zero. Place local lights where the player needs to read the route. F toggles depth of field. B switches to a sharp overview. When integrating [the light script](../../skills/hd2d-world-builder/templates/godot/hd2d_light.gd), call `attach` once, then pass the whole party’s foot positions to `focus` after the camera moves. Keep the original camera framing.
 
 ## Model, then texture
 

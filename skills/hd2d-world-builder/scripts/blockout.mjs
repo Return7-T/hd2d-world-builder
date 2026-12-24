@@ -3,6 +3,7 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {load} from './check-world.mjs'
 import {geometry,glb} from './geometry.mjs'
+import {planSVG} from './plan.mjs'
 
 const read=name=>fs.readFileSync(fileURLToPath(new URL(name,import.meta.url)),'utf8')
 function generate(worldFile,out,routeFile){
@@ -21,11 +22,13 @@ function generate(worldFile,out,routeFile){
     .replace('/*MAP*/',()=>payload).replace('/*APP*/',()=>escape(source))
   const files={
     'index.html':html,
+    'plan.svg':planSVG(w,routes),
     'world.json':JSON.stringify(raw,null,2),
     'routes.json':JSON.stringify(routes,null,2),
     'walk-data.json':JSON.stringify(w),
     'blockout.glb':glb(parts),
     'hd2d_light.gd':read('../templates/godot/hd2d_light.gd'),
+    'pixel_water.gdshader':read('../templates/godot/pixel_water.gdshader'),
     'preview.gd':read('../templates/godot/preview.gd'),
     'project.godot':`config_version=5
 [application]

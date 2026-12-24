@@ -6,7 +6,7 @@ You can see the bell tower from the town gate. How do you get there if the road 
 
 [Download Skill](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip) · [Workflow](docs/en/guide.md) · [Issues](https://github.com/Return7-T/hd2d-world-builder/issues)
 
-**[v0.3.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.3.0)** adds an offline blockout generator, two sample maps and seven Godot lighting presets. Use the [six prompts](docs/en/prompts.md) for detailed models and pixel art, or [review a scene](docs/en/review.md) you already have.
+**Working version**　To try these changes, copy the [Skill directory](skills/hd2d-world-builder) from this branch. The download above points to the latest stable release. Start with the [six prompts](docs/en/prompts.md) and use the [scene guide](docs/en/scene-adaptation.md) to connect terrain, weather and everyday activities to the layout.
 
 ![Whitehearth in Godot, with the bell tower at the upper left, a covered bridge in the middle and the path to the hot spring on the right](docs/images/whitehearth.jpg)
 
@@ -24,7 +24,7 @@ Upgrading? Back up local edits, then replace the entire Skill folder. Existing m
 
 Have concept art already? Attach it and tell the assistant which landmarks to keep and where you want to walk. You can also pick up from an existing blockout or model.
 
-## Walk through two sample maps
+## Walk through four sample maps
 
 Run these commands inside `hd2d-world-builder` with Node.js 18+. Three.js is bundled for offline use. Choose a new or empty directory for each build.
 
@@ -32,9 +32,24 @@ Run these commands inside `hd2d-world-builder` with Node.js 18+. Three.js is bun
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
+node scripts/check-views.mjs examples/basin/world.json --route all
 ```
 
 Open the generated `index.html`. Walk with WASD and press Space for an overview. Cross the upper bridge and walk underneath it in the harbor, or try the single house on level ground in the grove. For your own map, ask the assistant to turn your chosen plan into [world.json](skills/hd2d-world-builder/examples/terraces/world.json) and [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json). Each build also includes a GLB and a Godot project.
+
+## How terrain changes a route
+
+The oasis splits the road around a deep pool. The east stairs and west ramp make a loop. In the tidal forest a boardwalk crosses a channel and branches to a lookout. Both examples generate a scale drawing in `plan.svg`, a walkable blockout and a Godot preview.
+
+| Oasis market · generated blockout | Same camera · custom modeling and pixel art |
+| --- | --- |
+| ![Oasis market · generated blockout](docs/images/adaptation/basin-blockout.jpg) | ![Same camera · custom modeling and pixel art](docs/images/adaptation/basin.jpg) |
+
+The left image shows what the generator builds. The right image also required custom Blender meshes, textures and Godot materials. The Skill includes the workflow, layout data and templates. Finished town assets are separate.
+
+[Visibility checks](docs/en/view-checks.md) · [Surfaces and sprite sheets](docs/en/surfaces.md) · [Tidal forest blockout](docs/images/adaptation/estuary.jpg)
 
 ## Building Whitehearth
 
@@ -59,9 +74,9 @@ Open the generated `index.html`. Walk with WASD and press Space for an overview.
 
 [Site design and concepts](docs/en/concepts.md) · [Detailed modeling](docs/en/modeling.md) · [Pixel art and atlases](docs/en/pixel-art.md) · [Visual review and GLB inspection](docs/en/review.md)
 
-### Seven lighting setups from one camera
+### Eight lighting setups from one camera
 
-Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–7 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
+Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–8 change the lighting. F toggles depth of field independently. Overview mode disables blur. These captures use the same harbor blockout and camera position.
 
 | 1 · Neutral daylight (default) | 2 · Snow at dusk |
 | --- | --- |
@@ -70,8 +85,10 @@ Import the generated `project.godot` in Godot 4.8 Forward+ and run it. Keys 1–
 | ![3 · Woodland](docs/images/light/forest.jpg) | ![4 · Sunny coast](docs/images/light/coast.jpg) |
 | **5 · Overcast** | **6 · Lantern night** |
 | ![5 · Overcast](docs/images/light/overcast.jpg) | ![6 · Lantern night](docs/images/light/lantern.jpg) |
-| **7 · Cavern** | **Neutral · depth of field off** |
-| ![7 · Cavern](docs/images/light/cavern.jpg) | ![Neutral · depth of field off](docs/images/light/sharp.jpg) |
+| **7 · Cavern** | **8 · Dry daylight** |
+| ![7 · Cavern](docs/images/light/cavern.jpg) | ![8 · Dry daylight](docs/images/light/dry.jpg) |
+
+[Neutral · depth of field off](docs/images/light/sharp.jpg)
 
 ## Field guides
 
@@ -95,7 +112,7 @@ Model checks work across maps. Add an optional [rules.json](skills/hd2d-world-bu
 
 The workflow focuses on outdoor maps. Blockouts have been tested in a browser and in Godot. The full scene has been tested in desktop Godot. End-to-end testing in Unity and Unreal Engine is still pending. Use your preferred image tool or import existing art. Modeling and playtesting require the relevant software on your machine.
 
-The package includes the workflow, prompts, two sample layouts, a generator, checks and templates. The bundled offline viewer includes the [Three.js license](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt). The Whitehearth game, finished models and character art are separate.
+The package includes the workflow, prompts, four sample layouts, a generator, checks and templates. The bundled offline viewer includes the [Three.js license](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt). The Whitehearth game, finished models and character art are separate.
 
 When opening an issue, include your engine version, the intended route, screenshots and steps to reproduce the problem. Remove any keys and private settings first.
 

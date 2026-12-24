@@ -1,32 +1,44 @@
 # 从规划数据生成可走白模
 
-准备 Node.js 18 或更高版本。以下命令从安装后的 Skill 目录执行，输出放在项目的新目录。使用内附 Three.js r180 离线组件，无需 npm 安装或联网。可先把 examples/grove 或 examples/terraces 复制到自己的项目。修改源数据后重新生成，不直接改输出中的 walk-data.json。
+准备 Node.js 18 或更高版本。以下命令从安装后的 Skill 目录执行，输出放在项目的新目录。使用内附 Three.js r180 离线组件，无需 npm 安装或联网。从 examples 中选择接近的走法即可。环泉市集用水边绕行，潮汐林用架空栈道，风铃港验证上下交叉，林中驿站适合小场地。修改源数据后重新生成，不直接改输出中的 walk-data.json。
 
 ```sh
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
 ```
 
-两条命令默认读取 world.json 同目录的 routes.json，也可在命令末尾再传入路线文件路径。若没有测试路径，只检查站位，并报告未验证路线。输出目录必须为空或不存在，避免覆盖已通过的版本。新地图请写一份自己的 world.json，生成器不直接读取自然语言或图片。
+以上命令默认读取 world.json 同目录的 routes.json，也可在命令末尾再传入路线文件路径。若没有测试路径，只检查站位，并报告未验证路线。输出目录必须为空或不存在，避免覆盖已通过的版本。新地图请写一份自己的 world.json，生成器不直接读取自然语言或图片。
 
+- plan.svg 是由真实坐标画出的平面图，北向上，标出站位编号、高程、米制比例和第一条可通行测试路线。叠层会投影到同一平面，分层检查仍看各层站位和游戏画面。
 - 双击 index.html 离线打开。用 WASD 或方向键，Shift 跑步，空格切换鸟瞰，滚轮缩放，拖动旋转，R 回起点。移动端用摇杆。选地点只是查看机位，点「沿路走」依次试走可通行路线，键盘可接管。
-- Godot 4.8 导入 project.godot 后运行。WASD 或方向键移动，Shift 跑步，B 鸟瞰，N 换站位，R 复位，H 隐藏界面。按 1 至 7 换光照，F 单独切换景深。见[灯光与焦点](lighting.md)。
+- Godot 4.8 导入 project.godot 后运行。WASD 或方向键移动，Shift 跑步，B 鸟瞰，N 换站位，R 复位，H 隐藏界面。按 1 至 8 换光照，F 单独切换景深。地图里有 water 时，V 在基础色和按岸线计算的水面效果之间切换。见[灯光与焦点](lighting.md)。
 - blockout.glb 可导入 Blender 或引擎。它只提供几何和材质，运行时的移动、碰撞、相机、灯光在预览脚本里。白模中的房子和树用来判断比例。精模阶段另存，保留本目录的 world.json 和 routes.json 作基线。
 
 ## 数据约定 v1
 
-以米为单位，X 向右，Z 向南，Y 向上。JSON 点位按地图平面优先写成 `[x,z,y]`，转换到 Godot 是 `Vector3(x,y,z)`。范围是轴对齐矩形，旋转建筑可用多个矩形近似。格式见 [world.schema.json](../schemas/world.schema.json)、[routes.schema.json](../schemas/routes.schema.json) 和[风铃港](../examples/terraces/world.json)。字段关系、站位和路径还要用 check-world 检查。
+以米为单位，X 向右，Z 向南，Y 向上。JSON 点位按地图平面优先写成 `[x,z,y]`，转换到 Godot 是 `Vector3(x,y,z)`。地面用轴对齐矩形，阻挡体可选矩形或简单多边形。格式见 [world.schema.json](../schemas/world.schema.json)、[routes.schema.json](../schemas/routes.schema.json) 和[风铃港](../examples/terraces/world.json)。字段关系、站位和路径还要用 check-world 检查。
 
 | 字段 | 约定 |
 | --- | --- |
 | version、name | 新地图填 1 和地图名。仍可读取符合旧格式的无版本号数据，老的美术扩展只保留原数据，不重建装饰。 |
 | player | 可选。height、radius、step 默认 1.8、0.32、0.35 米。step 是连续采样时允许的高度差，必须小于身高。 |
 | floors | 至少一块。name、x、z、X、Z、y 必填，x < X 且 z < Z。type 可选 land、deck、bridge、ramp、stairs。斜坡与台阶用 axis 指定 x 或 z，并填 end 表示最大坐标一侧的高度。平地省略两项。thickness 可选，桥板默认 0.22 米，独立地块可自动加厚。 |
-| solids | 阻挡体用 x、z、X、Z、y、top，top 是绝对顶高。kind 可选 box、house、tower、tree。底边与上层地面齐平的桥墩可以承托桥面。 |
+| solids | 阻挡体用 x、z、X、Z、y、top，top 是绝对顶高。kind 可选 box、water、house、tower、tree。box 和 water 可用 outline 替换 x、z、X、Z。底边与上层地面齐平的桥墩可以承托桥面。 |
 | lights | 可选点列，每个对象含 x、z、y。y 是灯芯绝对高度，灯柱自动延伸至下方最近地面，柱脚计入阻挡。不要摆在楼梯中心。 |
 | spots | 至少一个 `["名称",x,z,y]`，首项为出生点。桥面与桥下应各留一个站位。 |
+| camera | 可选。加入后网页默认试走与 Godot 共享镜头参数。可按站位渐变、指定地标入框，见[视线检查](view-checks.md)。 |
 | routes.json | 每条路线是一组点，文件最外层是路线数组。每段按直线连续采样，在转弯处补路点。仅最后一点可写成 `[x,z,y,false]`，表示沿这段直线应受阻。 |
+
+## 按场地选轮廓
+
+- floors 与 solids 可选 tint，格式为不带井号的六位十六进制颜色。用少量色差分清高差、浅滩和深水，先保证路线可读。
+- house 和 tower 可加 roof 为 flat、gable、pyramid 或 dome，facing 为 N、E、S、W 之一。只改变白模形状和门窗标记，顶高仍是绝对 top。门标不自动开通室内。
+- tree 可选 crown 为 conifer、fan 或 round。spread 为树冠总宽，单位米。宽冠需高过人物，行走阻挡仍取树干的矩形。多层道路另验上层与树冠的交叉。老地图不指定时沿用旧的轮廓。
+- box 或 water 可给出 outline，写 3 到 512 个 [x,z] 顶点，顺逆时针均可，允许凹岸。不要重复终点、连续共线、自交或打孔。范围由脚本计算，传了矩形范围就必须一致。地面仍用矩形，水面放在底面上方少许。water 在 y 到 top 之间阻挡角色，上方桥面只要高出水面即可通过。能蹚过的浅水请用可行走地面和独立材质。输出的 GLB 在 Water_ 节点保留岸边到水中的 UV，可直接试[像素水面](surfaces.md)。
+- 一座架空棚、井架或石拱应按支柱、低台、顶棚分别指定起止高度。没有依据时别用整栋大盒子包住可走通道。使用新字段后重新生成预览，并同步更新项目读取这些字段的逻辑。
 
 一次最小试验可用下面两份数据。把最后一个目标改成可通过，确认检查会失败。
 

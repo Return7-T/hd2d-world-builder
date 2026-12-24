@@ -2,6 +2,8 @@
 
 [Home](../../README.en.md) · [Workflow](guide.md) · [简体中文](../../skills/hd2d-world-builder/references/lighting.md) · **English** · [日本語](../ja/lighting.md)
 
+[Site](scene-adaptation.md) · [Camera](view-checks.md) · [Surfaces](surfaces.md)
+
 Run the generated project in Godot 4.8 Forward+. Keep the gameplay camera fixed. Use F to compare depth of field and B to switch to a sharp overview.
 
 | Key | Preset | What to check |
@@ -13,6 +15,7 @@ Run the generated project in Godot 4.8 Forward+. Keep the gameplay camera fixed.
 | 5 | overcast | Weaker direct light. Keep junctions and contact shadows legible. |
 | 6 | lantern | Violet ambient light. Vary bright shops and dark rooms. |
 | 7 | cavern | No direct sun. Place local lights at turns, steps and hazards. |
+| 8 | dry | Warm direct light, cool sky fill and thin haze. Check legibility on bright ground. |
 
 Pick a starting point by direct light, reflected light and the position of local sources. A rainy port may use overcast. A clear snowfield can start with neutral. A torchlit cave needs actual lamps. Add terrain, weather and foliage separately.
 
@@ -34,4 +37,4 @@ func _process(delta):
 
 Call focus after the camera follows the party. Supply world-space foot positions with the leader first, character height, overview status and elapsed time. Use one position for solo play and zero elapsed time after a warp. The focus range expands immediately and contracts smoothly. Set depth_enabled independently of the chosen look. Compatibility rendering disables depth of field.
 
-For a custom look, copy a LOOKS entry and adjust ambient color and energy, sun color and energy, fog color, lamp color, lamp multiplier and fog density in order. Select the new name with set_look. The number keys select the seven built-ins. Recheck highlights and party focus in [the actual game](review.md).
+For a custom look, copy a LOOKS entry and adjust ambient color and energy, sun color and energy, fog color, lamp color, lamp multiplier and fog density in order. Select the new name with set_look. The number keys select the eight built-ins. Recheck highlights and party focus in [the actual game](review.md).

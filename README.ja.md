@@ -6,7 +6,7 @@
 
 [ダウンロード](https://github.com/Return7-T/hd2d-world-builder/releases/latest/download/hd2d-world-builder.zip) · [制作の流れ](docs/ja/guide.md) · [不具合報告](https://github.com/Return7-T/hd2d-world-builder/issues)
 
-**[v0.3.0](https://github.com/Return7-T/hd2d-world-builder/releases/tag/v0.3.0)** では、オフラインで歩ける仮組みの生成機能、サンプルマップ 2 点、Godot の照明 7 種類を追加しました。[6 段階のプロンプト](docs/ja/prompts.md)で建物やドット絵を仕上げたり、[実機確認の手順](docs/ja/review.md)で既存のシーンを見直したりできます。
+**開発版**　新機能を試すには、このブランチの [スキルフォルダー](skills/hd2d-world-builder) をコピーしてください。上のダウンロード先は最新の正式版です。[6 段階のプロンプト](docs/ja/prompts.md) で道筋を決め、[地形に合わせる手順](docs/ja/scene-adaptation.md) で気候と暮らしを建物や足元に反映します。
 
 ![Godot で動く雪の町「白炉鎮」の全景。左上に鐘楼、中央に屋根付きの木橋、右側に温泉へ続く道が見える](docs/images/whitehearth.jpg)
 
@@ -24,7 +24,7 @@
 
 気に入ったコンセプトアートがあれば、画像に添えて、残したい建物や歩きたい道を伝えてください。手元に仮組みやモデルがある場合は、その続きから始められます。
 
-## まずは 2 つのサンプルを歩いてみる
+## まずは 4 つのサンプルを歩いてみる
 
 Node.js 18 以降を使い、`hd2d-world-builder` フォルダー内で実行します。Three.js は同梱されているので、オフラインで動作します。出力先には新しいフォルダーか空のフォルダーを指定してください。
 
@@ -32,9 +32,24 @@ Node.js 18 以降を使い、`hd2d-world-builder` フォルダー内で実行し
 node scripts/check-world.mjs examples/terraces/world.json
 node scripts/blockout.mjs examples/terraces/world.json ../demo-port
 node scripts/blockout.mjs examples/grove/world.json ../demo-forest
+node scripts/blockout.mjs examples/basin/world.json ../demo-basin
+node scripts/blockout.mjs examples/estuary/world.json ../demo-estuary
+node scripts/check-views.mjs examples/basin/world.json --route all
 ```
 
 出力先の `index.html` を開きます。WASD で移動し、スペースキーで全景に切り替えます。港町では橋の上と橋の下を歩けます。森の宿場は平地に家が 1 軒だけの小さな例です。自分のマップを作るときは、選んだ案をもとに [world.json](skills/hd2d-world-builder/examples/terraces/world.json) と [routes.json](skills/hd2d-world-builder/examples/terraces/routes.json) を作るようアシスタントに頼みます。GLB と Godot プロジェクトも同時に出力されます。
+
+## 地形が変わると道も変わる
+
+オアシスの市場では泉を回り込み、東の階段で上って西の坂から戻れます。潮の森では水路を渡る桟橋から見晴らし台へ寄り道できます。どちらの例も、縮尺付き平面図 `plan.svg`、歩ける仮組み、Godot プレビューを生成できます。
+
+| オアシスの市場 · 仮組み | 同じ視点 · モデルとドット絵を追加 |
+| --- | --- |
+| ![オアシスの市場 · 仮組み](docs/images/adaptation/basin-blockout.jpg) | ![同じ視点 · モデルとドット絵を追加](docs/images/adaptation/basin.jpg) |
+
+左は生成した仮組みです。右は Blender で作り込んだモデルにテクスチャを貼り、Godot で地表と水面を仕上げた例です。配布物には手順、配置データとテンプレートが入っています。完成した町の素材は別途制作しました。
+
+[視線の確認](docs/ja/view-checks.md) · [地表とアトラス](docs/ja/surfaces.md) · [潮の森の全景](docs/images/adaptation/estuary.jpg)
 
 ## 「白炉鎮」ができるまで
 
@@ -59,9 +74,9 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 [地形と構想図](docs/ja/concepts.md) · [詳細モデル](docs/ja/modeling.md) · [ドット絵と素材集](docs/ja/pixel-art.md) · [実機確認と GLB 検査](docs/ja/review.md)
 
-### 同じ視点で 7 種類の光を比べる
+### 同じ視点で 8 種類の光を比べる
 
-生成された `project.godot` を Godot 4.8 の Forward+ で開いて実行します。1〜7 キーで照明を選び、F キーで被写界深度の効果を個別に切り替えます。全景表示ではぼかしが自動的に切れます。以下は港町の仮組みを同じ位置から撮影したものです。
+生成された `project.godot` を Godot 4.8 の Forward+ で開いて実行します。1〜8 キーで照明を選び、F キーで被写界深度の効果を個別に切り替えます。全景表示ではぼかしが自動的に切れます。以下は港町の仮組みを同じ位置から撮影したものです。
 
 | 1 · 昼の自然光（初期設定） | 2 · 雪の夕暮れ |
 | --- | --- |
@@ -70,8 +85,10 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 | ![3 · 木陰](docs/images/light/forest.jpg) | ![4 · 晴れた海辺](docs/images/light/coast.jpg) |
 | **5 · 曇天** | **6 · 灯りの夜** |
 | ![5 · 曇天](docs/images/light/overcast.jpg) | ![6 · 灯りの夜](docs/images/light/lantern.jpg) |
-| **7 · 洞窟** | **昼の自然光 · ぼかしなし** |
-| ![7 · 洞窟](docs/images/light/cavern.jpg) | ![昼の自然光 · ぼかしなし](docs/images/light/sharp.jpg) |
+| **7 · 洞窟** | **8 · 乾いた日差し** |
+| ![7 · 洞窟](docs/images/light/cavern.jpg) | ![8 · 乾いた日差し](docs/images/light/dry.jpg) |
+
+[昼の自然光 · ぼかしなし](docs/images/light/sharp.jpg)
 
 ## 制作ガイド
 
@@ -95,7 +112,7 @@ node scripts/blockout.mjs examples/grove/world.json ../demo-forest
 
 主な対象は屋外マップです。仮組みはブラウザと Godot で、完成シーンはデスクトップ版 Godot で動作を確認しました。Unity と Unreal Engine での全工程の検証はこれからです。画像生成には好きなツールを使えます。手持ちの素材も読み込めます。モデリングや試遊には、それぞれのソフトを用意してください。
 
-制作手順、プロンプト、2 種類のサンプルデータ、生成・検査スクリプト、テンプレートを同梱しています。[Three.js のライセンス](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt)も含まれます。「白炉鎮」のゲーム本体、完成モデル、キャラクター素材は含まれません。
+制作手順、プロンプト、4 種類のサンプルデータ、生成・検査スクリプト、テンプレートを同梱しています。[Three.js のライセンス](skills/hd2d-world-builder/templates/web/vendor/THREE-LICENSE.txt)も含まれます。「白炉鎮」のゲーム本体、完成モデル、キャラクター素材は含まれません。
 
 Issue にはエンジンのバージョン、通りたいルート、スクリーンショット、再現手順を添えてください。送信前に API キーや個人設定が写っていないか確認してください。
 

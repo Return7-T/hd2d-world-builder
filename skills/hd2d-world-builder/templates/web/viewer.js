@@ -133,9 +133,15 @@ function frame(dt){
   pin.position.copy(hero.position);pin.position.y+=h+.2;pin.scale.setScalar(span/35)
   $('where').textContent=p.floor.name+' · '+p.y.toFixed(1)+' m'
   const overview=mode==='overview'
-  if(overview)aim.copy(center);else aim.set(p.x,p.y+h*.72,p.z)
-  const distance=(overview?span*2.36/Math.min(cam.aspect,1):19*h/1.8)*zoom
-  cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(distance).add(aim)
+  const lensData=!overview&&w.camera?viewAt(w,p):null
+  const tilt=lensData?Math.min(1.52,Math.max(.08,pitch-.506+lensData.pitch*Math.PI/180)):pitch
+  const fov=lensData?lensData.fov:32
+  if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
+  if(overview)aim.copy(center)
+  else if(lensData)aim.set(p.x-Math.sin(yaw)*lensData.ahead,p.y+lensData.lift,p.z-Math.cos(yaw)*lensData.ahead)
+  else aim.set(p.x,p.y+h*.72,p.z)
+  const distance=(overview?span*2.36/Math.min(cam.aspect,1):lensData?lensData.distance:19*h/1.8)*zoom
+  cam.position.set(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt)).multiplyScalar(distance).add(aim)
   cam.lookAt(aim)
   const fade=new Set()
   if(!overview)for(const height of [.15,.85]){

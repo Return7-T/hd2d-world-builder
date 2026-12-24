@@ -81,3 +81,30 @@ export function checkModel(textured){
   try{console.log(verify(textured,process.argv.slice(2)))}
   catch(e){console.error(e.message.split('\n')[0]);process.exitCode=1}
 }
+
+// Shared static GLB reader. Neither audit assumes accessors are tightly packed.
+export function accessorReader({doc,view}){
+  const sizes={5121:1,5123:2,5125:4,5126:4}
+  function accessor(id,kind) {
+    const a=doc.accessors?.[id], n={SCALAR:1,VEC2:2,VEC3:3}[kind]
+    assert(a && a.type===kind && !a.sparse && Number.isInteger(a.count) && a.count>0,
+      'Missing or unsupported '+kind+' accessor '+id)
+    const type=a.componentType, width=sizes[type]
+    assert(kind==='VEC3'?type===5126:kind==='SCALAR'?[5121,5123,5125].includes(type):
+      type===5126||([5121,5123].includes(type)&&a.normalized),'Unsupported '+kind+' encoding')
+    const def=doc.bufferViews[a.bufferView],data=view(a.bufferView)
+    assert(!def.extensions?.EXT_meshopt_compression,'Use uncompressed buffer views')
+    const stride=def.byteStride??width*n, base=a.byteOffset??0
+    assert(Number.isInteger(stride)&&stride>=width*n&&Number.isInteger(base)&&base>=0&&
+      base+(a.count-1)*stride+width*n<=data.length,'Invalid buffer range')
+    return {count:a.count,at(i,k=0){
+      assert(i>=0 && i<a.count,'Index outside vertex buffer')
+      const p=base+i*stride+k*width
+      const v=type===5126?data.readFloatLE(p):data.readUIntLE(p,width)
+      assert(Number.isFinite(v),'Non-finite coordinate')
+      return v
+    }}
+  }
+
+  return accessor
+}

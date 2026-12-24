@@ -1,33 +1,12 @@
 // Static GLB review hints. Identity here describes triangles, not artistic quality.
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {parseModel} from './model.mjs'
+import {parseModel,accessorReader} from './model.mjs'
 
 function inspect(file) {
   const {doc,view}=parseModel(file)
   const cache=new Map(), seen=new Set(), visible=[], groups=new Map()
-  const sizes={5121:1,5123:2,5125:4,5126:4}
-  function accessor(id,kind) {
-    const a=doc.accessors?.[id], n={SCALAR:1,VEC2:2,VEC3:3}[kind]
-    assert(a && a.type===kind && !a.sparse && Number.isInteger(a.count) && a.count>0,
-      'Missing or unsupported '+kind+' accessor '+id)
-    const type=a.componentType, width=sizes[type]
-    assert(kind==='VEC3'?type===5126:kind==='SCALAR'?[5121,5123,5125].includes(type):
-      type===5126||([5121,5123].includes(type)&&a.normalized),'Unsupported '+kind+' encoding')
-    const def=doc.bufferViews[a.bufferView],data=view(a.bufferView)
-    assert(!def.extensions?.EXT_meshopt_compression,'Use uncompressed buffer views')
-    const stride=def.byteStride??width*n, base=a.byteOffset??0
-    assert(Number.isInteger(stride)&&stride>=width*n&&Number.isInteger(base)&&base>=0&&
-      base+(a.count-1)*stride+width*n<=data.length,'Invalid buffer range')
-    return {count:a.count,at(i,k=0){
-      assert(i>=0 && i<a.count,'Index outside vertex buffer')
-      const p=base+i*stride+k*width
-      const v=type===5126?data.readFloatLE(p):data.readUIntLE(p,width)
-      assert(Number.isFinite(v),'Non-finite coordinate')
-      return v
-    }}
-  }
-
+  const accessor=accessorReader({doc,view})
   function meshInfo(id) {
     if(cache.has(id)) return cache.get(id)
     const mesh=doc.meshes?.[id]
